@@ -13,21 +13,28 @@ figures and data alongside them. The shared [blog/style.css](blog/style.css)
 styles the index and article navigation; individual posts can retain their own
 reading layout and interactive figures.
 
-To add a post, create its folder, include `../style.css`, and reuse the navigation
-from [blog/gauger/index.html](blog/gauger/index.html). Include `../engagement.js`
-with `defer` and a `<meta name="blog-post" content="your-slug">` tag to enable
-view counts and comments. Add an article entry to
-[blog.jemdoc](blog.jemdoc), then rebuild from the repository root:
+To add a post, create `blog/<slug>/index.md` or `blog/<slug>/index.html` and add
+an article entry to [blog.jemdoc](blog.jemdoc). HTML posts should have a `main`
+element and an `h1` heading; reuse the navigation from
+[blog/gauger/index.html](blog/gauger/index.html). Then run the shared build:
 
 ```sh
-python3 jemdoc -c mysite.conf blog.jemdoc
+python3 blog/build.py
 ```
+
+The build renders Markdown posts and automatically adds the shared stylesheet,
+view counts, comment section, and post identifier to **every** article, including
+new HTML posts. Asset URLs include content hashes so shared updates do not keep
+using stale browser caches. If another tool generates an article, run this build
+after that tool and before publishing. Regression tests are available with
+`python3 -m unittest discover -s blog -p test_build.py`.
 
 When changing [MENU](MENU), regenerate the root jemdoc pages so the published
 navigation stays in sync:
 
 ```sh
 python3 jemdoc -c mysite.conf *.jemdoc
+python3 blog/build.py
 ```
 
 Commit both the jemdoc source and generated HTML. No server is needed to preview
@@ -40,16 +47,13 @@ the blog: open [blog.html](blog.html) in a browser.
 template, which includes navigation, counts, comments, and math support:
 
 ```sh
-pandoc blog/bacon/index.md --from markdown --to html5 --standalone \
-	--katex=https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/ \
-	--template blog/article.html \
-	--metadata title="Don't Average Your AI Judges - Calibrate Them" \
-	--metadata post=bacon --output blog/bacon/index.html
-python3 jemdoc -c mysite.conf blog.jemdoc
+python3 blog/build.py
 ```
 
-For another Markdown post, replace the paths, title, and `post` slug. Keep the
-post slug stable: it identifies the article's comment thread.
+The build takes each Markdown post's title from its first top-level heading and
+its identifier from the folder name. Keep the folder slug stable: it identifies
+the article's comment thread. Python uses only standard-library dependencies;
+Markdown rendering requires Pandoc.
 
 ### Views and Comments
 

@@ -126,10 +126,24 @@
 }
 
 .blog-article {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
   max-width: 760px;
   margin: auto;
   padding: 48px 24px 80px;
   overflow-wrap: break-word;
+}
+
+.blog-article *,
+.blog-article *::before,
+.blog-article *::after {
+  box-sizing: border-box;
+}
+
+.blog-article figure {
+  max-width: 100%;
+  margin: 28px 0;
 }
 
 .blog-article h1 {
@@ -167,7 +181,10 @@
   font: 14px/1.5 Menlo, Consolas, monospace;
 }
 
+.blog-article .math.display,
 .blog-article .katex-display {
+  display: block;
+  max-width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
 }

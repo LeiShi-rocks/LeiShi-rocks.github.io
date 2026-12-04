@@ -1,9 +1,11 @@
 (() => {
   "use strict";
 
-  const post = document.querySelector('meta[name="blog-post"]')?.content;
+  const pathPost = location.pathname.match(/\/blog\/([a-z0-9-]+)\/(?:index\.html)?$/)?.[1];
+  const post = document.querySelector('meta[name="blog-post"]')?.content || pathPost;
   const heading = document.querySelector("h1");
-  if (!post || !/^[a-z0-9-]+$/.test(post) || !heading) return;
+  const main = document.querySelector("main");
+  if (!post || !/^[a-z0-9-]+$/.test(post) || !heading || !main || document.querySelector(".blog-views")) return;
 
   const repository = "LeiShi-rocks/LeiShi-rocks.github.io";
   const hostname = "leishi-rocks.github.io";
@@ -41,7 +43,15 @@
   const thread = document.createElement("div");
   thread.className = "blog-comment-thread";
   comments.append(commentsHeading, status, fallback, thread);
-  document.querySelector("main").insertAdjacentElement("afterend", comments);
+  main.insertAdjacentElement("afterend", comments);
+
+  const navigation = document.querySelector(".blog-nav-links");
+  if (navigation) {
+    const commentsLink = document.createElement("a");
+    commentsLink.href = "#comments";
+    commentsLink.textContent = "Comments";
+    navigation.append(commentsLink);
+  }
 
   if (!published) return;
   if (location.pathname === `/blog/${post}/`) {
