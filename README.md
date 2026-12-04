@@ -1,6 +1,10 @@
 # LeiShi-rocks.github.io
 A repository for my git pages
 
+GitHub Pages publishes the generated HTML directly. Keep [.nojekyll](.nojekyll)
+in the repository root: Markdown sources and LaTeX expressions must not be
+processed by Jekyll's Liquid renderer.
+
 ## Blog
 
 The blog index is authored in [blog.jemdoc](blog.jemdoc) and published as
