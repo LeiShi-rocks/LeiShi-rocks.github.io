@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="blog-post" content="bacon">
+  <title>Don't Average Your AI Judges - Calibrate Them</title>
+  <link rel="stylesheet" href="../style.css">
+  <script defer src="../engagement.js"></script>
+<script defer=""
+src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+</script>
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+</head>
+<body class="blog-article-page">
+  <nav class="blog-nav" aria-label="Site navigation">
+    <a class="blog-brand" href="../../index.html">Lei Shi</a>
+    <div class="blog-nav-links">
+      <a href="../../blog.html">Blog</a>
+      <a href="../../index.html">Home</a>
+    </div>
+  </nav>
+  <main class="blog-article">
+<h1 id="dont-average-your-ai-judges-calibrate-them">Don’t Average Your
+AI Judges — Calibrate Them</h1>
+<p><em>A few hundred human labels can anchor a panel of AI judges to
+what people actually think. In BACON, the judges never decide the
+answer. They make the error bars smaller.</em></p>
+<p><strong>Lei Shi, Anlan Zhang, Rita Lyu, Zhengmian Hu, Tong Yu, David
+Arbour, Avi Feller, Ritwik Sinha</strong></p>
+<hr />
+<figure>
+<img src="figures/hero.png"
+alt="Hero figure: sampling distributions of three estimators of a pool-average score" />
+<figcaption aria-hidden="true">Hero figure: sampling distributions of
+three estimators of a pool-average score</figcaption>
+</figure>
+<p><em><strong>Figure 1. A cheap, consistent wrong answer versus an
+unbiased answer with tight error bars.</strong> This is an illustration
+on synthetic data. We build a pool of 4,000 items with known human
+scores and three simulated AI judges, each with its own offset and its
+own item-dependent bias. The blue line is the average of the judges’
+scores, and it comes out the same every time. Each histogram shows the
+estimates from 3,000 independent labeling rounds of 200 human labels.
+Averaging those 200 labels (gray) is centered on the truth but spread
+out. BACON uses the same 200 labels together with the judges (orange).
+It is also centered on the truth, and its standard deviation is about
+40% smaller (0.043 vs. 0.070).</em></p>
+<p>Suppose you have 4,654 essays written by tenth graders and you want
+to know their average quality on a 1–6 rubric. Hiring trained raters to
+score all of them would cost thousands of dollars. Eight large language
+models can score every essay for about twenty dollars. The obvious move
+is to average the LLM scores and report that number.</p>
+<p>The trouble is that the LLM average answers a different question:
+<em>what do these LLMs think of these essays?</em> Sometimes the answer
+is close to what a human rater would say, and sometimes it is far off.
+The LLM scores alone can’t tell you which case you’re in. More essays
+won’t help either. If a judge is biased, scoring ten times as many
+essays just produces the same biased number with more confidence.</p>
+<p>In this article we treat AI judges the way a survey statistician
+treats a cheap, imperfect instrument. Their scores are <strong>auxiliary
+measurements</strong>. They are useful because they correlate with the
+thing we care about, but they never define it. A small, randomly chosen
+set of human labels sets the <em>level</em> of the answer, and the
+judges, combined with what the item itself looks like, make it
+<em>precise</em>. We call the resulting protocol <strong>BACON</strong>
+(Budgeted humAn Calibration fOr modeling and evaluation with multiple AI
+judges). Below we explain why it works, then test it on essays, machine
+translations, and website screenshots.</p>
+<hr />
+<h2 id="judges-disagree-with-humans-and-with-each-other">1. Judges
+disagree with humans, and with each other</h2>
+<p>We start by looking at the raw judges. Across three tasks we
+collected scores from panels of off-the-shelf models and compared them
+with existing human labels:</p>
+<ul>
+<li><strong>PERSUADE (essays).</strong> About 4,650 grade-10
+argumentative essays with holistic human scores from 1 to 6 [1], scored
+by eight LLMs.</li>
+<li><strong>MQM (machine translation).</strong> 14,180 English→German
+segments from ten translation systems, three of them human translators.
+Expert raters annotated each translation error by type and severity, and
+each segment’s error score is non-negative (lower is better) [2]. Six
+LLMs produced the same kind of annotation.</li>
+<li><strong>WebDesign (screenshots).</strong> University websites rated
+by people on six perceptual scales: aesthetics, trustworthiness,
+typicality, exemplar goodness, family resemblance, and usability [3].
+Six vision-language models scored the same screenshots.</li>
+</ul>
+<figure>
+<img src="figures/paper_persuade_judge_distributions.png"
+alt="Human vs. LLM score distributions on PERSUADE" />
+<figcaption aria-hidden="true">Human vs. LLM score distributions on
+PERSUADE</figcaption>
+</figure>
+<p><em><strong>Figure 2. Eight LLM graders and the human raters spread
+their scores very differently.</strong> Each line shows the share of
+grade-10 PERSUADE essays assigned each score from 1 to 6. Human scores
+(solid blue line; colors in this figure are its own) are spread out.
+Most LLMs pile up at 3. Llama-3.1-8B puts roughly three quarters of the
+essays at 4, a score humans give to about a quarter of them. Reproduced
+from our study’s analysis code.</em></p>
+<p>The disagreement goes beyond PERSUADE. On MQM, some judges flag far
+fewer errors than human experts and others flag far more, and the plain
+average of all six judges predicts individual segments <em>worse than a
+constant</em> would (item-level <span class="math inline">R^2 &lt;
+0</span>). On WebDesign, the VLMs answer on a different scale from the
+human ratings, so the raw judge average has <span
+class="math inline">R^2 = -9.7</span> against the human scores, even
+though its rank correlation is a respectable 0.56.</p>
+<p>PERSUADE adds a subtlety. The <em>average</em> of all eight judges
+lands only about 0.03 points below the human corpus mean, because the
+individual biases happen to roughly cancel. That sounds like good news,
+but it is luck, and you can’t check it without human labels. Nothing in
+the judges’ scores tells you whether their mistakes will cancel on your
+data, and they don’t on MQM or WebDesign.</p>
+<p><strong>Bottom line:</strong> raw judge scores are measurements of
+the judges. Using them as human scores is an untested assumption about
+how the two relate.</p>
+<h2 id="why-not-just-label-everything">2. Why not just label
+everything?</h2>
+<p>If human labels are the gold standard, why not collect more of them?
+Mostly because of cost, and because human labels cover only the items
+you pay for.</p>
+<figure>
+<img src="figures/cost.png" alt="Cost comparison on a log scale" />
+<figcaption aria-hidden="true">Cost comparison on a log
+scale</figcaption>
+</figure>
+<p><em><strong>Figure 3. Running a full panel of judges costs less than
+labeling a tenth of the essays once.</strong> These are illustrative
+costs for scoring all PERSUADE grade-10 essays. The judge and embedding
+token counts come from our run logs (22.2M input tokens and 37K output
+tokens for the eight-judge panel), priced at public API list rates.
+Human costs assume 2–4 minutes per essay at $15/hour plus a 20%
+crowdsourcing platform fee.</em></p>
+<p>An eight-judge pass over every essay costs $16–$21, about 0.4 cents
+per essay. One human rating for just 10% of the essays costs $279–$559.
+So the real comparison is between human <em>coverage</em> and judge
+coverage, not between human <em>quality</em> and judge quality. The
+question we care about is: given a fixed human budget, can full-coverage
+AI signals make that budget go further than human labels alone, without
+inheriting the judges’ biases?</p>
+<h2 id="humans-set-the-level-judges-set-the-precision">3. Humans set the
+level, judges set the precision</h2>
+<p>The core estimator is old and simple. Survey statisticians call it a
+regression or difference estimator [4, 5], and the machine learning
+literature recently rediscovered it as prediction-powered inference [6].
+Our contribution is not a new mean estimator. It is a protocol for
+feeding many biased judges into this estimator, plus an empirical study
+of what makes that work. The idea is still worth explaining, because
+it’s what makes everything else safe.</p>
+<p>Let <span class="math inline">Y_i</span> be the human score for item
+<span class="math inline">i</span>, and let <span
+class="math inline">X_i</span> collect everything we can compute cheaply
+for <em>every</em> item: each judge’s score, measures of how unsure the
+judges are, and an embedding of the item. We fit an <strong>outcome
+model</strong> <span class="math inline">\hat f(X)</span> that predicts
+the human score from these features. Then we pick <span
+class="math inline">n</span> of the <span class="math inline">N</span>
+items uniformly at random, get human labels for them, and estimate the
+population mean <span class="math inline">\theta</span> as</p>
+<p><span class="math display">
+\hat\theta \;=\; \underbrace{{\color{#D9480F}\frac{1}{N}\sum_{i=1}^{N}
+\hat f(X_i)}}_{\text{① average prediction over all } N \text{ items}}
+\;+\; \underbrace{{\color{#6B7280}\frac{1}{n}\sum_{i \in \mathcal
+S}\big(Y_i - \hat f(X_i)\big)}}_{\text{② average error on the } n \text{
+human-labeled items}}.
+</span></p>
+<p>Term ① is the “just trust the model” answer. It covers every item
+cheaply, but it carries whatever bias <span class="math inline">\hat
+f</span> has. Term ② is that bias, measured directly. Because the
+labeled items <span class="math inline">\mathcal S</span> are a uniform
+random sample, the average error on them is an unbiased estimate of the
+average error over the whole pool. Subtracting it cancels the bias
+<em>in expectation, no matter how bad <span class="math inline">\hat
+f</span> is</em>.</p>
+<figure>
+<img src="figures/anatomy.png" alt="Anatomy of the estimator" />
+<figcaption aria-hidden="true">Anatomy of the estimator</figcaption>
+</figure>
+<p><em><strong>Figure 4. The labeled items measure the model’s bias, and
+the estimator subtracts it.</strong> This is an illustration on
+synthetic data with a deliberately miscalibrated model. Left: the
+model’s average prediction (3.52, dashed orange) is well above the true
+mean (3.12, black). Right: on 16 randomly chosen human-labeled items,
+the gray segments show the gaps between the human label and the
+prediction. Their average (−0.49) is the correction, giving 3.03. A
+single draw of 16 labels is noisy, and averaged over random draws the
+estimate centers on the truth.</em></p>
+<p><strong>So what do the judges buy?</strong> If the bias correction
+makes any model unbiased, why spend effort on a good one? The answer is
+<strong>variance</strong>. When <span class="math inline">n \ll
+N</span>, the uncertainty in <span class="math inline">\hat\theta</span>
+comes mostly from term ②, which averages <span
+class="math inline">n</span> noisy residuals:</p>
+<p><span class="math display">
+\operatorname{Var}(\hat\theta) \;\approx\;
+\frac{\operatorname{Var}\!\big(Y - \hat f(X)\big)}{n} \;+\;
+\frac{\operatorname{Var}\!\big(\hat f(X)\big)}{N}.
+</span></p>
+<p>A sample mean of human labels alone has variance <span
+class="math inline">\operatorname{Var}(Y)/n</span>. If the model
+explains a fraction <span class="math inline">R^2</span> of the
+variation in human scores, the residual variance is roughly <span
+class="math inline">(1-R^2)\operatorname{Var}(Y)</span>. So BACON
+behaves roughly like a sample mean computed from</p>
+<p><span class="math display">
+n_{\text{effective}} \;\approx\; \frac{n}{1 - R^2}
+</span></p>
+<p>human labels. An outcome model with <span class="math inline">R^2 =
+0.7</span> makes 300 labels act like about 1,000. This is a rule of
+thumb that ignores the noise from fitting <span class="math inline">\hat
+f</span>, but it gives the right intuition: <strong>the judges’ only job
+is to drive <span class="math inline">R^2</span> up.</strong> If they’re
+useless, <span class="math inline">R^2 \approx 0</span> and you get back
+the plain human-sample mean. You pay nothing in bias for a bad model.
+You just don’t gain anything.<a href="#fn1" class="footnote-ref"
+id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p><strong>One trap: overfitting the residuals.</strong> Term ② has to
+measure <em>genuine</em> prediction error. If <span
+class="math inline">\hat f</span> was trained on the same labeled items,
+a flexible model can memorize them, produce residuals near zero, and
+shrink both the correction and the confidence interval for no good
+reason. We use <strong>cross-fitting</strong> [7]. We split the labeled
+set into <span class="math inline">K</span> folds and compute each
+item’s residual with a model trained on the other folds, so no item ever
+grades its own homework.<a href="#fn2" class="footnote-ref" id="fnref2"
+role="doc-noteref"><sup>2</sup></a> A model fit on all labeled items
+supplies the predictions in term ①.</p>
+<p><strong>Confidence intervals come for free.</strong> Under uniform
+(or any known, positive) sampling probabilities, <span
+class="math inline">\hat\theta</span> is consistent and asymptotically
+normal, and a standard sandwich variance gives valid intervals. The key
+conditions are that every item has a positive chance of being labeled
+and that labeling depends only on observed features. Uniform random
+sampling satisfies both by design.<a href="#fn3" class="footnote-ref"
+id="fnref3" role="doc-noteref"><sup>3</sup></a> For the mean, the
+computation fits in a few lines:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.linear_model <span class="im">import</span> RidgeCV</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.model_selection <span class="im">import</span> KFold</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> aee_mean(X, y_lab, lab_idx, k<span class="op">=</span><span class="dv">5</span>, seed<span class="op">=</span><span class="dv">0</span>):</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Pool mean of the human score with a 95% CI.</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">    X: features for all N items (judge scores, uncertainty, embedding PCs).</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co">    y_lab: human labels for the uniformly sampled items lab_idx.&quot;&quot;&quot;</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    N, n, X_lab <span class="op">=</span> <span class="bu">len</span>(X), <span class="bu">len</span>(lab_idx), X[lab_idx]</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    model <span class="op">=</span> <span class="kw">lambda</span>: RidgeCV(alphas<span class="op">=</span>np.logspace(<span class="op">-</span><span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">13</span>))</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    f_all <span class="op">=</span> model().fit(X_lab, y_lab).predict(X)              <span class="co"># term ①</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    resid <span class="op">=</span> np.empty(n)                                        <span class="co"># term ②, cross-fitted</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> tr, te <span class="kw">in</span> KFold(k, shuffle<span class="op">=</span><span class="va">True</span>, random_state<span class="op">=</span>seed).split(X_lab):</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>        resid[te] <span class="op">=</span> y_lab[te] <span class="op">-</span> model().fit(X_lab[tr], y_lab[tr]).predict(X_lab[te])</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    theta <span class="op">=</span> f_all.mean() <span class="op">+</span> resid.mean()</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    se <span class="op">=</span> np.sqrt(f_all.var(ddof<span class="op">=</span><span class="dv">1</span>) <span class="op">/</span> N <span class="op">+</span> resid.var(ddof<span class="op">=</span><span class="dv">1</span>) <span class="op">/</span> n)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> theta, (theta <span class="op">-</span> <span class="fl">1.96</span> <span class="op">*</span> se, theta <span class="op">+</span> <span class="fl">1.96</span> <span class="op">*</span> se)</span></code></pre></div>
+<p>On the synthetic pool behind Figure 1 (200 labels, 400 repetitions),
+this interval covered the true mean 94% of the time, against a nominal
+95%. The same estimating-equation machinery extends beyond the mean to
+quantiles and other summaries. We come back to this in Section 10.</p>
+<p><strong>Bottom line:</strong> human labels make the estimate
+<em>correct</em>, and the judges make it <em>precise</em>. The rest of
+the article is about the second half: how to build an outcome model with
+high <span class="math inline">R^2</span> from biased judges, and what
+can still go wrong.</p>
+<h2
+id="the-outcome-model-is-a-meta-judge-and-it-should-see-the-item-too">4.
+The outcome model is a meta-judge, and it should see the item too</h2>
+<p>Rather than averaging the judges or taking a vote, we <em>learn</em>
+how to combine them. The outcome model takes three kinds of input for
+each item:</p>
+<ul>
+<li><strong>Judge scores</strong> <span
+class="math inline">\ell_i</span>, one per judge. A learned combination
+can down-weight a judge that is consistently off or simply noisy.</li>
+<li><strong>Uncertainty summaries</strong> <span
+class="math inline">u_i</span>, such as the average entropy of a judge’s
+output tokens (when log-probabilities are available) or the spread of
+scores across repeated runs.</li>
+<li><strong>Item embeddings</strong> <span
+class="math inline">e_i</span>: text embeddings for essays and
+translations (<code>text-embedding-3-large</code>) and SigLIP image
+embeddings for screenshots [8], reduced to 64 principal components. They
+capture what the item is about and what it looks like: topic, style,
+layout. Those properties can predict human scores, and they can also
+predict <em>where</em> a particular judge goes wrong.</li>
+</ul>
+<p>The model’s form follows the type of score. We use proportional-odds
+(ordinal) regression for the 1–6 essay scores and ridge regression for
+the continuous WebDesign ratings. For MQM, about 13% of segments have no
+errors at all, so we use a hurdle model: one part predicts whether a
+segment has any errors, and a second part predicts how many it has if
+so.<a href="#fn4" class="footnote-ref" id="fnref4"
+role="doc-noteref"><sup>4</sup></a></p>
+<p>How much does each kind of input contribute? Figure 5 compares
+feature sets under the same five-fold held-out protocol.</p>
+<figure>
+<img src="figures/features.png"
+alt="Held-out R² by feature family on three datasets" />
+<figcaption aria-hidden="true">Held-out R² by feature family on three
+datasets</figcaption>
+</figure>
+<p><em><strong>Figure 5. The best outcome model sees both the judges and
+the item, and which one matters more depends on the task.</strong> Each
+bar shows held-out <span class="math inline">R^2</span> for predicting
+human scores from one feature family (higher is better; WebDesign
+averages its six outcomes). Purple bars use only judge information, the
+green bar uses only item embeddings, and orange bars combine the two.
+The blue annotations are uncalibrated raw judge averages.</em></p>
+<p>Three patterns stand out.</p>
+<p><strong>Calibration alone is a big step up from raw scores.</strong>
+On PERSUADE, the eight judges’ raw average reaches <span
+class="math inline">R^2 = 0.36</span>. A calibrated model that sees
+nothing but the embeddings reaches 0.67, and the full model reaches
+0.70. On WebDesign, calibration turns <span class="math inline">R^2 =
+-9.7</span> into 0.56.</p>
+<p><strong>The item can matter more than the judges.</strong> On
+PERSUADE, embeddings alone beat every judges-only model by a wide margin
+(0.67 vs. 0.40). We found this surprising. The essay’s own text carries
+more usable information about its human grade than eight LLMs’ 1–6
+verdicts do. One possibility is that a single-digit score throws away
+most of what an LLM “noticed,” while a rich embedding keeps it. MQM is
+the opposite: embeddings alone reach only 0.17, while judges carry most
+of the signal. In both cases the combination does best.</p>
+<p><strong>Uncertainty features are optional.</strong> Adding judge
+uncertainty consistently helps a judges-only model (PERSUADE
+0.387→0.396, MQM 0.318→0.329, WebDesign 0.394→0.413) and slightly helps
+the full MQM model (0.387→0.393). Once embeddings are in the model,
+though, the gain on PERSUADE and WebDesign disappears (0.700→0.699 and
+0.561→0.562). We treat this as useful negative evidence: uncertainty
+summaries are worth trying, but they aren’t a required part of the
+recipe.<a href="#fn5" class="footnote-ref" id="fnref5"
+role="doc-noteref"><sup>5</sup></a></p>
+<h2 id="experiment-1-does-a-better-model-buy-tighter-estimates">5.
+Experiment 1: Does a better model buy tighter estimates?</h2>
+<p>The variance argument in Section 3 predicts that higher-<span
+class="math inline">R^2</span> outcome models should give smaller errors
+for the population mean, while every calibrated variant stays unbiased.
+To test this, we simulate repeated labeling rounds on the real data. In
+each of 200 rounds per budget, we label a uniform random fraction <span
+class="math inline">\eta</span> of the PERSUADE grade-10 essays (5% to
+30%), fit each outcome model with cross-fitting, and compare its
+estimate of the mean with the true mean of all human scores.</p>
+<figure>
+<img src="figures/paper_persuade_estimator.png"
+alt="PERSUADE estimator bias, SD, and RMSE vs. budget" />
+<figcaption aria-hidden="true">PERSUADE estimator bias, SD, and RMSE
+vs. budget</figcaption>
+</figure>
+<p><em><strong>Figure 6. Better outcome models give smaller errors, with
+one instructive failure.</strong> PERSUADE grade-10 essays, 200
+repetitions per budget. Panels show bias, standard deviation, and RMSE
+of the estimated mean (lower is better). Colors in this figure are its
+own: gray is the human-only sample mean, blue is the full model (scores
++ uncertainty + embeddings), orange is judges only, and green is
+embeddings only. The purple dashed line marks the bias of the raw
+eight-judge average. Reproduced from our study’s analysis code.</em></p>
+<p>How to read it: in the left panel, a curve hugging zero means an
+unbiased estimator. In the middle and right panels, a lower curve means
+a more precise one.</p>
+<ul>
+<li><strong>Every calibrated model is approximately unbiased</strong>
+once the budget is reasonable, as the theory says.</li>
+<li><strong>The full model gives the most precise estimates</strong> at
+most budgets. At <span class="math inline">\eta = 30\%</span> its
+standard deviation is about 0.015, against about 0.025 for the
+human-only sample mean. The ratio, about 0.6, is close to what the <span
+class="math inline">\sqrt{1-R^2}</span> rule of thumb predicts for an
+outcome model with <span class="math inline">R^2 \approx
+0.65</span>–<span class="math inline">0.7</span>. In budget terms, the
+full model at 15% is about as precise as the sample mean at 25%.</li>
+<li><strong>At the smallest budget the gains are smaller, and one model
+fails.</strong> At <span class="math inline">\eta = 5\%</span> (about
+230 essays), the embeddings-only model, which has 64 features and an
+ordinal link, is <em>worse</em> than the plain sample mean: its bias is
+about −0.03 and its standard deviation is about 0.095, against 0.069.
+With so few labels, the model fit itself is noisy, and this noise isn’t
+captured by the “average” <span class="math inline">R^2</span> of a
+model trained on more data. The full model’s advantage at 5% is also
+modest (0.062 vs. 0.069). Bias correction protects you from a bad
+model’s <em>bias</em>, but not from the extra variance a badly overfit
+model can add when labels are scarce. In practice, regularize hard and
+keep the model small when <span class="math inline">n</span> is in the
+low hundreds.</li>
+</ul>
+<p>On <strong>MQM</strong>, the same experiment pools ten translation
+systems and estimates each system’s mean error score. Every model stays
+within 0.02 of the true mean at every budget. The hurdle models reduce
+the standard deviation by roughly 10–17% relative to the human-only
+sample mean (for example, about 0.073 vs. 0.088 at <span
+class="math inline">\eta = 30\%</span>). That gain is real but modest,
+and it matches the modest <span class="math inline">R^2</span> (≈0.39)
+available on this task. The 95% confidence intervals,
+Bonferroni-corrected across the ten systems, cover the truth at or above
+the nominal rate throughout.</p>
+<p>A common reason to evaluate translation systems is to
+<strong>rank</strong> them. Figure 7 compares the system ranking implied
+by each method’s estimates with the true human ranking.</p>
+<figure>
+<img src="figures/paper_mqm_system_ranking.png"
+alt="MQM system ranking quality vs. budget" />
+<figcaption aria-hidden="true">MQM system ranking quality
+vs. budget</figcaption>
+</figure>
+<p><em><strong>Figure 7. Calibrated judges improve system rankings
+modestly at every budget.</strong> Agreement between the ranking of ten
+MT systems estimated from budgeted labels and the ranking from all human
+labels (Spearman ρ and Kendall τ, higher is better; mean absolute rank
+error, lower is better). 200 repetitions. Gray is the human-only sample
+mean. Blue and orange are the hurdle models with and without embeddings,
+and green is embeddings only. Reproduced from our study’s analysis
+code.</em></p>
+<p>The judges-based hurdle models rank systems more accurately than
+human labels alone at every budget, for example a mean rank error of
+about 0.36 vs. 0.42 at 30%. The embeddings-only model is no better than
+the plain sample mean, which is consistent with MQM’s weak embedding
+signal in Figure 5.</p>
+<p><strong>Bottom line:</strong> the precision gain tracks the outcome
+model’s <span class="math inline">R^2</span>. It is substantial on
+PERSUADE, modest on MQM, and can disappear when the model is too complex
+for the label budget.</p>
+<h2 id="experiment-2-how-many-judges-and-which-ones">6. Experiment 2:
+How many judges, and which ones?</h2>
+<p>If judges exist to raise <span class="math inline">R^2</span>, how
+many do you need? We measured the <strong>panel frontier</strong>: the
+held-out <span class="math inline">R^2</span> of the full model averaged
+over all sampled panels of each size, compared with a model that uses
+only embeddings (zero judges).</p>
+<figure>
+<img src="figures/panel_size.png" alt="R² vs. number of judges" />
+<figcaption aria-hidden="true">R² vs. number of judges</figcaption>
+</figure>
+<p><em><strong>Figure 8. How much judges help depends on how much the
+item itself already reveals.</strong> Held-out <span
+class="math inline">R^2</span> of the full model as judges are added
+(orange; each point averages all sampled panels of that size), compared
+with an embeddings-only model (dashed green). Note the very different
+y-axis ranges.</em></p>
+<p>On PERSUADE, the embeddings already explain most of what can be
+explained, so the whole panel adds just 0.026 in <span
+class="math inline">R^2</span>, with diminishing returns after the first
+one or two judges. On MQM, where embeddings are weak, judges add 0.22
+and are still adding at six. WebDesign falls in between. <strong>There
+is no universal number of judges.</strong> Before paying for a full
+panel, measure this curve on a labeled pilot and stop where it
+flattens.</p>
+<p><strong>One strong judge or many cheap ones?</strong> Next we ran
+paired, cost-matched comparisons. In each repetition both arms see the
+<em>same</em> human labels, embeddings, and estimator, and differ only
+in which judges supply scores. On PERSUADE and MQM the two arms cost the
+same to within 1%. On WebDesign we deliberately made the panel
+cheaper.</p>
+<figure>
+<img src="figures/cost_matched.png"
+alt="RMSE ratio of panel vs. single strong judge" />
+<figcaption aria-hidden="true">RMSE ratio of panel vs. single strong
+judge</figcaption>
+</figure>
+<p><em><strong>Figure 9. A panel of cheaper judges is competitive with
+one strong judge at the same or lower cost.</strong> Each point is the
+ratio of the panel’s RMSE to GPT-4.1’s RMSE for the estimated population
+mean (100 paired repetitions per point). Points below 1 mean the panel
+did better. PERSUADE and MQM are matched within 1% on API cost. On
+WebDesign, the panel costs 48% as much, and there is one dot per
+perceptual outcome.</em></p>
+<p>The panel wins 2 of 4 budgets on PERSUADE, 3 of 4 on MQM, and 21 of
+24 outcome-by-budget cells on WebDesign at half the price. The
+differences are mostly within ±5%, so the fair summary is
+<em>competitive or better</em>, not <em>dominant</em>.
+Confidence-interval coverage was 0.91–1.00 in both arms throughout.
+Because calibration absorbs each judge’s quirks, a diverse panel of
+cheap models is a sensible default, especially when it costs less.</p>
+<h2 id="experiment-3-what-if-the-humans-disagree">7. Experiment 3: What
+if the humans disagree?</h2>
+<p>Everything above treats the human labels as the anchor. But human
+labels are noisy too. Annotators disagree, and even curated benchmarks
+contain label errors [9]. In our MQM data, every segment was scored by
+three expert raters, and they disagree on 69–88% of segments, depending
+on the system. Does a noisy anchor break BACON?</p>
+<p>We corrupt only the <em>calibration</em> labels and score the
+estimate against the <em>clean</em> population mean. On PERSUADE we
+shift 5–30% of sampled labels by ±1 point. On WebDesign we add Gaussian
+noise. On MQM we don’t simulate anything: we use <span
+class="math inline">k = 1, 2,</span> or <span
+class="math inline">3</span> real raters per item while holding the
+<em>total</em> number of human ratings fixed, so labeling each item
+three times means labeling a third as many items.</p>
+<figure>
+<img src="figures/label_noise.png"
+alt="RMSE vs. budget under three kinds of label noise" />
+<figcaption aria-hidden="true">RMSE vs. budget under three kinds of
+label noise</figcaption>
+</figure>
+<p><em><strong>Figure 10. Noisy labels cost precision, not validity, and
+on MQM one rating each for more items beats several ratings each for
+fewer.</strong> RMSE of BACON’s estimate of the population mean against
+the clean mean (100 repetitions per point; lower is better). Darker
+lines mean more noise, or more raters per item on MQM. The insets give
+the range of empirical 95% confidence-interval coverage and the largest
+absolute bias in each panel.</em></p>
+<p>Three things happen:</p>
+<ol type="1">
+<li><strong>The estimate stays essentially unbiased.</strong> Bias never
+exceeds 0.02 on the native score scale, and coverage stays at 0.91–0.98,
+even when 30% of the essay labels are flipped.<a href="#fn6"
+class="footnote-ref" id="fnref6"
+role="doc-noteref"><sup>6</sup></a></li>
+<li><strong>Noise inflates error gradually.</strong> RMSE rises steadily
+with the noise level, and a larger budget pays for it: going from 5% to
+20% of items labeled roughly halves the RMSE at every noise level.</li>
+<li><strong>Label more items once rather than fewer items several
+times.</strong> On MQM, with the total rating budget fixed, one rater
+per item gives an RMSE of 0.054 at the 20% budget, against 0.064 with
+two raters and 0.073 with three. Averaging several raters reduces noise
+<em>within</em> each item, but it shrinks the number of <em>items</em>
+the estimator learns from, and for a population estimate the number of
+items matters more. Redundant labeling makes more sense when the
+deliverable is the item-level scores themselves.</li>
+</ol>
+<h2 id="experiment-4-what-if-the-pool-is-not-like-the-labeled-items">8.
+Experiment 4: What if the pool is not like the labeled items?</h2>
+<p>The guarantees in Section 3 assume the human labels are a random
+sample of the same pool we report on. In practice, it is tempting to
+reuse a calibrated model on a new cohort, a new content domain, or a new
+system. To see what happens then, we train the outcome model on all
+groups but one and test it on the held-out group. We do this across
+student grade levels (PERSUADE), across website domains (university
+vs. commercial-bank sites in WebDesign), and across translation systems
+(MQM).</p>
+<figure>
+<img src="figures/shift.png"
+alt="Residual bias and R² vs. ρ under leave-one-group-out shift" />
+<figcaption aria-hidden="true">Residual bias and R² vs. ρ under
+leave-one-group-out shift</figcaption>
+</figure>
+<p><em><strong>Figure 11. A model moved to a new population becomes
+biased, and the bias can be large.</strong> Left: average residual
+(human minus model) on the held-out group, which is exactly the error a
+“predict and average” pipeline would report as truth. Right: held-out
+<span class="math inline">R^2</span> (filled circles) and Spearman ρ
+(open diamonds). Colors indicate the dataset.</em></p>
+<p>Two lessons follow.</p>
+<p><strong>Shift creates systematic bias, not just noise.</strong> A
+model trained mostly on machine translations scores the held-out
+<em>human</em> translations 1.12 error points too harshly on average
+(roughly 60% of a within-group standard deviation), and its <span
+class="math inline">R^2</span> drops to −0.86. The model transferred to
+commercial-bank websites is off by 0.43 points. That kind of offset
+doesn’t average away with more unlabeled data. This is the failure mode
+the bias-correction term was designed for. If you draw even a small
+human sample <em>from the new population</em>, term ② measures this
+offset and removes it, however badly the model transfers. The cost shows
+up as extra variance, not bias.</p>
+<p><strong>Ordering survives better than levels.</strong> Rank
+correlation stays between 0.52 and 0.74 under every shift, even where
+<span class="math inline">R^2</span> goes negative. A transferred model
+may still sort items reasonably well while getting their absolute scores
+badly wrong. The asymmetry is also informative: transferring <em>to</em>
+the cleaner, more homogeneous group (grade 11, university sites) is far
+easier than the reverse.</p>
+<h2 id="can-we-trust-the-item-level-scores">9. Can we trust the
+item-level scores?</h2>
+<p>So far we’ve focused on population summaries, where the bias
+correction provides a guarantee. But the outcome model also produces a
+calibrated <strong>surrogate score for every item</strong>, and people
+will want to use those scores directly, for example to flag weak essays
+or triage translations. These item scores have <em>no</em> bias
+correction. They are only as good as the model.</p>
+<p>To measure how good that is, we set aside a locked 20% of items with
+human labels, calibrate on a fraction <span
+class="math inline">\eta</span> of the rest, and score each fit on the
+locked set. We repeat this over 20 random calibration draws.</p>
+<figure>
+<img src="figures/item_level.png"
+alt="Held-out R² and Spearman vs. budget, with worst-case draws" />
+<figcaption aria-hidden="true">Held-out R² and Spearman vs. budget, with
+worst-case draws</figcaption>
+</figure>
+<p><em><strong>Figure 12. Item-level scores improve with budget, rank
+better than they predict, and can occasionally fail at small
+budgets.</strong> The scores are measured on a locked 20% human-labeled
+test set and summarized over 20 calibration draws. Filled orange shows
+the median <span class="math inline">R^2</span>, open triangles the
+worst draw, and black diamonds the Spearman ρ.</em></p>
+<ul>
+<li><strong>PERSUADE</strong> improves steadily, reaching <span
+class="math inline">R^2 = 0.69</span> and <span class="math inline">\rho
+= 0.83</span> at 30%. The typical error (RMSE 0.60) is about half that
+of a constant predictor (1.09). Even with only 5% of essays labeled
+(187), the calibrated model (<span class="math inline">R^2 =
+0.51</span>, <span class="math inline">\rho = 0.74</span>) beats the raw
+eight-judge average (<span class="math inline">0.36</span>, <span
+class="math inline">0.60</span>).</li>
+<li><strong>MQM</strong> levels off almost immediately at <span
+class="math inline">R^2 \approx 0.37</span> and <span
+class="math inline">\rho \approx 0.65</span>. More labels barely help.
+The limit is how much item-level signal the judges carry, and how noisy
+the human target itself is.</li>
+<li><strong>WebDesign</strong> is unstable at small budgets. With 10% or
+less of sites labeled, 7 of 240 fits (counting each outcome and draw)
+have <em>negative</em> held-out <span class="math inline">R^2</span>, as
+low as −7.5 for a single outcome (the plot shows −2.19 averaged over the
+six outcomes). From 20% on, every fit is positive.</li>
+</ul>
+<p>Across all three tasks, <strong>ranking is more reliable than
+absolute scoring</strong>: Spearman ρ exceeds <span
+class="math inline">R^2</span> everywhere. Before using item-level
+scores, we recommend checking four things:</p>
+<ol type="1">
+<li>Keep a locked human-labeled validation set drawn from the target
+population, and require a task-specific error threshold.</li>
+<li>Refit on several calibration draws and look at the <em>worst</em>
+case, not the average.</li>
+<li>Audit residuals by subgroup and under plausible shifts, as in
+Section 8.</li>
+<li>Send items outside the calibration data, and any high-stakes
+individual decision, to human review.</li>
+</ol>
+<p>Treat item-level scores as tools for triage, flagging, and auditing,
+not as a source of truth. For a deliverable like MQM’s, they support
+population-level estimates and human-in-the-loop triage, not autonomous
+labeling.</p>
+<h2 id="beyond-the-mean">10. Beyond the mean</h2>
+<p><strong>Quantiles.</strong> The same augmented-estimating-equation
+idea applies to any summary defined by an estimating equation. For the
+<span class="math inline">\tau</span>-quantile, the indicator <span
+class="math inline">\mathbb 1\{Y \le t\}</span> plays the role of <span
+class="math inline">Y</span>, and a model of the conditional
+distribution plays the role of <span class="math inline">\hat f</span>.
+We model that distribution by shifting the empirical distribution of
+cross-fitted residuals around each item’s predicted mean, apply the
+correction at every threshold, and invert the result.</p>
+<figure>
+<img src="figures/quantiles.png"
+alt="MSE change for quantile estimation" />
+<figcaption aria-hidden="true">MSE change for quantile
+estimation</figcaption>
+</figure>
+<p><em><strong>Figure 13. Calibrated quantile estimates beat the sample
+quantile in 15 of 16 settings.</strong> Percent change in MSE relative
+to the sample quantile of the human labels (100 repetitions per row;
+negative is better). On WebDesign we estimate the median of each
+outcome, and on MQM the median and 75th percentile.<a href="#fn7"
+class="footnote-ref" id="fnref7"
+role="doc-noteref"><sup>7</sup></a></em></p>
+<p>On WebDesign, the calibrated median wins in all 12 outcome-by-budget
+cells, with MSE reductions of 4–49%, and the largest gains come at the
+tighter 10% budget. On MQM it wins 5 of 6 quantile-by-budget cells
+(including the Q25 cells omitted from the plot). The exception is the
+75th percentile at 10%, where it is 9% worse. Coverage was 94–100%. We
+also tried an ordered-logit model of the distribution, but it wasn’t
+competitive and its coverage in the tails was weak.</p>
+<p><strong>Adaptive sampling.</strong> Uniform sampling is the safe
+default, but it isn’t the most efficient choice. The variance formula in
+Section 3 says the residual term dominates, which suggests spending
+labels where the model is <em>least</em> certain. Indeed, if items are
+labeled with probabilities <span class="math inline">e(x)</span> that
+average to the budget <span class="math inline">\eta</span>, the
+variance is minimized when</p>
+<p><span class="math display">
+e(x) \;\propto\; \sigma_f(x) = \sqrt{\mathbb E\big[(Y - f(X))^2 \mid X =
+x\big]},
+</span></p>
+<p>that is, label each item with probability proportional to the model’s
+typical error on items like it (the proof is a single Cauchy–Schwarz
+step). This suggests a two-stage design. First, label a uniform pilot
+sample and fit the outcome model. Then learn a model that predicts which
+items are hard, label more of them, and reweight each label by <span
+class="math inline">1/e(x)</span> so the estimate stays unbiased. We
+have tested this only in a <strong>synthetic</strong> setting built on
+the real PERSUADE embeddings, with outcomes simulated so that the noise
+grows along one embedding direction. There, with 40% of items labeled
+and a 15% pilot, the two-stage estimator’s MSE was about half that of
+uniform BACON at the strongest noise level, and more than ten times
+lower than the plain sample mean. We have not yet validated it on real
+human labels. Adaptive designs also bring their own risks, such as
+extreme weights and subgroups that rarely get sampled [10, 11].</p>
+<h2 id="what-we-take-away">What we take away</h2>
+<p>AI judges are cheap, tireless, and correlated with human judgment.
+That is exactly what a survey statistician wants from an auxiliary
+measurement, and it is not what you want from ground truth. If you keep
+a small random sample of human labels as the anchor, the judges’ biases
+stop mattering for population-level claims, and a learned combination of
+judges and item features shrinks the error bars by roughly a factor of
+<span class="math inline">\sqrt{1-R^2}</span>. Our experiments show
+where that factor is large (essays and web design, where the items
+themselves carry strong signal), where it is modest (translation), and
+where it collapses (overfit models at tiny budgets).</p>
+<p>The guarantees cover population summaries, not individual items.
+Item-level surrogate scores are useful for ranking and triage, but they
+inherit the outcome model’s errors, and they can become systematically
+biased when the population shifts. In deployment we recommend logging
+judge and prompt versions, monitoring residuals on fresh human labels,
+and recalibrating periodically.</p>
+<p>Several questions remain open. Can conformal methods give item-level
+scores honest uncertainty? Do adaptive sampling designs hold up on real
+labels without hiding failures in subgroups? And does this recipe carry
+over to video, mobile interfaces, and the evaluation of agents, where
+both “items” and “judges” are harder to define?</p>
+<hr />
+<h2 id="acknowledgments">Acknowledgments</h2>
+<p>We used LLM-based assistants for coding, data cleaning, literature
+search, and drafting. All of that work was reviewed and verified by us.
+LLMs are also the objects of study here, serving as the judges we
+calibrate. All three datasets are previously released and de-identified,
+and we collected no new human-subject data.</p>
+<p>This article is based on our paper <em>BACON: Budgeted Human
+Calibration for Modeling and Evaluation with Multiple AI Judges</em> by
+Lei Shi, Anlan Zhang, Rita Lyu, Zhengmian Hu, Tong Yu, David Arbour, Avi
+Feller, and Ritwik Sinha. There you will find the full experimental
+details, the WebDesign per-outcome results, the per-system MQM tables,
+and the proofs.</p>
+<h2 id="notes">Notes</h2>
+<h2 id="references">References</h2>
+<ol type="1">
+<li>Crossley, S. A., Tian, Y., Baffour, P., Franklin, A., Benner, M.,
+&amp; Boser, U. (2024). A large-scale corpus for assessing written
+argumentation: PERSUADE 2.0. <em>Assessing Writing</em>, 61,
+100865.</li>
+<li>Freitag, M., Foster, G., Grangier, D., Ratnakar, V., Tan, Q., &amp;
+Macherey, W. (2021). Experts, errors, and context: A large-scale study
+of human evaluation for machine translation. <em>Transactions of the
+ACL</em>, 9, 1460–1474. https://aclanthology.org/2021.tacl-1.87/</li>
+<li>Miniukovich, A., &amp; Figl, K. (2023). The effect of
+prototypicality on webpage aesthetics, usability, and trustworthiness.
+<em>International Journal of Human-Computer Studies</em>, 179, 103103.
+https://doi.org/10.1016/j.ijhcs.2023.103103</li>
+<li>Cassel, C. M., Särndal, C.-E., &amp; Wretman, J. H. (1976). Some
+results on generalized difference estimation and generalized regression
+estimation for finite populations. <em>Biometrika</em>, 63(3),
+615–620.</li>
+<li>Särndal, C.-E., Swensson, B., &amp; Wretman, J. (1992). <em>Model
+Assisted Survey Sampling</em>. Springer.</li>
+<li>Angelopoulos, A. N., Bates, S., Fannjiang, C., Jordan, M. I., &amp;
+Zrnic, T. (2023). Prediction-powered inference. <em>Science</em>,
+382(6671), 669–674. See also PPI++ (Angelopoulos, Duchi &amp; Zrnic) and
+cross-prediction-powered inference (Zrnic &amp; Candès, <em>PNAS</em>
+2024).</li>
+<li>Chernozhukov, V., Chetverikov, D., Demirer, M., Duflo, E., Hansen,
+C., Newey, W., &amp; Robins, J. (2018). Double/debiased machine learning
+for treatment and structural parameters. <em>The Econometrics
+Journal</em>, 21(1), C1–C68.</li>
+<li>Zhai, X., Mustafa, B., Kolesnikov, A., &amp; Beyer, L. (2023).
+Sigmoid loss for language image pre-training. <em>ICCV</em>,
+11975–11986.</li>
+<li>Northcutt, C. G., Athalye, A., &amp; Mueller, J. (2021). Pervasive
+label errors in test sets destabilize machine learning benchmarks.
+<em>NeurIPS Datasets and Benchmarks Track</em>.
+https://openreview.net/forum?id=XccDXrDNLek</li>
+<li>Li, P., Zrnic, T., &amp; Candès, E. (2025). Robust sampling for
+active statistical inference. <em>NeurIPS 38</em>.</li>
+<li>Hamilton, M., Lai, J., Zhao, W., Maji, S., &amp; Sheldon, D. R.
+(2025). Active measurement: Efficient estimation at scale. <em>NeurIPS
+38</em>.</li>
+</ol>
+<p>Related work on LLM judges and panels of judges includes Zheng et
+al. (2023), <em>Judging LLM-as-a-Judge with MT-Bench and Chatbot
+Arena</em>, and Verga et al. (2024), <em>Replacing Judges with Juries:
+Evaluating LLM Generations with a Panel of Diverse Models</em>. Those
+works use LLM judgments directly or aggregate them with fixed rules.
+BACON instead learns the aggregation against human labels and keeps the
+human sample as the reference.</p>
+<section id="footnotes" class="footnotes footnotes-end-of-document"
+role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>The precise statement is for the augmented estimating
+equation <span class="math inline">\frac{S(Y-\mu(X))}{\pi(X)} + \mu(X) -
+\theta = 0</span>, where <span class="math inline">S</span> indicates
+whether an item is labeled and <span class="math inline">\pi(X)</span>
+is its labeling probability. With uniform sampling, <span
+class="math inline">\pi = n/N</span>, and solving this equation gives
+the two-term estimator above. The equation is
+<em>Neyman-orthogonal</em>: to first order, small errors in <span
+class="math inline">\mu</span> don’t move the solution. This is why a
+learned, regularized model can be plugged in without biasing the
+estimate.<a href="#fnref1" class="footnote-back"
+role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Our experiments use between two and five folds. With
+very few labels, fewer folds leave more data for each fit.<a
+href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>Formally, we need the target to be the unique root of
+the population estimating equation, labeling probabilities bounded away
+from zero, labels missing at random given <span
+class="math inline">X</span>, a nonsingular derivative of the estimating
+equation, nuisance estimates that converge, and standard
+empirical-process conditions. The asymptotic variance has the sandwich
+form <span class="math inline">A^{-1} B A^{-\top}</span>. For the
+population mean, it reduces to the familiar form used in the code
+snippet.<a href="#fnref3" class="footnote-back"
+role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>For MQM, the way uncertainty is encoded turned out to
+matter. Between 57% and 67% of segments have <em>zero</em> variance
+across LLM runs. Encoding variance as <span
+class="math inline">\log(\mathrm{Var} + 10^{-8})</span> therefore
+creates an artificial cliff at about −18.4, and a ridge model on that
+feature does worse than a constant on one human-translation system
+(<span class="math inline">R^2 = -0.14</span>). Switching to <span
+class="math inline">\sqrt{\mathrm{Var}}</span> plus a “has variance”
+indicator, and using the hurdle model, fixes this (<span
+class="math inline">R^2 = 0.24</span>).<a href="#fnref4"
+class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>The number of embedding principal components matters
+less than you might fear. With 32, 64, or 128 components, the full model
+beats embeddings alone on every task. PERSUADE and MQM keep improving up
+to 128 components, while WebDesign is flat from 32 to 64 and declines at
+128. We use 64 as a compact common setting, not as a tuned optimum.<a
+href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>The bias correction is linear in the labels. Zero-mean
+label noise therefore adds variance without adding bias. Noise that is
+<em>systematically</em> skewed, such as raters who are consistently
+harsh, would be a different matter, because then the “human” target
+itself has moved.<a href="#fnref6" class="footnote-back"
+role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>The MQM 25th-percentile cells are omitted from the plot
+because their MSEs are on the order of <span
+class="math inline">10^{-5}</span> or smaller (many segments have zero
+errors), so percentage changes there aren’t meaningful. The calibrated
+estimator had the lower MSE in both of those cells.<a href="#fnref7"
+class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+  </main>
+</body>
+</html>
