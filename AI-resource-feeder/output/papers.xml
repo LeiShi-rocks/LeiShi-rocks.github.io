@@ -4,91 +4,204 @@
 <title>AI Papers</title>
 <link>https://example.com/ai-trend-feed</link>
 <description>Top daily AI papers</description>
-<lastBuildDate>Wed, 16 Dec 2026 18:51:12 +0000</lastBuildDate>
+<lastBuildDate>Thu, 17 Dec 2026 15:01:43 +0000</lastBuildDate>
 <item>
-<title>Language Involuntarily Colors Perception: Graded Semantic Influence on Color Judgments in Multimodal Large Language Models</title>
-<link>https://tldr.takara.ai/p/2612.22001</link>
-<guid>title:language involuntarily colors perception graded semantic influence on color judgments in multimodal large language models</guid>
-<pubDate>Mon, 14 Dec 2026 11:14:04 +0000</pubDate>
-<description>Prior work has documented Stroop-like effects in multimodal large language models (MLLMs), showing that task-irrelevant text can influence instructed judgments, a behavior often read as a deficiency of early-stage models. However, this conflict framing, typically tested with a handful of incongruent word-color pairs, leaves open a more fundamental question: does language exert a general influence on perceptual judgments, beyond discrete failures of executive control? We therefore present MLLMs with text rendered in colors densely sampled across Munsell space and instruct them to report the ink color while ignoring the text, reconstructing the naming behavior as a smooth surface over color space. Comparing surfaces elicited by color words and color-associated nouns against neutral-word baselines, we find that across five contemporary MLLMs, task-irrelevant semantics systematically shift color reports toward the meaning of the text. The shift persists even when models explicitly identify the text as irrelevant, indicating an automatic component resistant to deliberative reasoning. Critically, the influence is local: it peaks at category boundaries with ambiguous visual evidence, declines with semantic-visual distance, concentrates on the associated color channel, and vanishes for distant colors -- a geometry verified by an independent color-match rating and controls for color-name uncertainty.</description>
-<source url="https://papers.takara.ai/api/feed">huggingface</source>
-<category>daily</category>
-<category>huggingface</category>
-<category>llm</category>
-<category>ml</category>
-<category>multimodal</category>
-<category>paper</category>
-<category>papers</category>
-<category>reasoning</category>
-<category>rl</category>
-<category>serving</category>
-<category>vision</category>
-</item>
-<item>
-<title>One Rollout Is Enough: Offline On-Policy Distillation for Vision-Language Models</title>
-<link>https://tldr.takara.ai/p/2612.21623</link>
-<guid>title:one rollout is enough offline on policy distillation for vision language models</guid>
-<pubDate>Mon, 14 Dec 2026 07:02:59 +0000</pubDate>
-<description>On-policy distillation (OPD) improves small vision-language models (VLMs) on multimodal reasoning by scoring student-generated rollouts, and visual OPD methods further contrast original and degraded views to upweight visually critical tokens. However, both paradigms regenerate and score complete reasoning chains online at every step, making autoregressive rollout generation a major training bottleneck. Moving OPD offline by caching initial-student rollouts once eliminates repeated generation, but removes the online resampling required by scalar visual reweighting. Without resampling, suppressing a cached visual mistake shifts freed probability toward the student's own runner-up error, whereas caching full vocabulary distributions everywhere is storage-prohibitive. We introduce R$^3$-OPD, a one-rollout offline OPD framework built on the insight that one rollout already aligns on-policy prefixes, so explicitly redirecting only sparse visually sensitive tokens replaces online resampling. Given one cached rollout per input, Reread runs a training-free counterfactual pass with amplified image attention to locate lexical positions with the largest full-distribution shift; Redirect compresses the rereading distribution at those positions into a six-event target specifying explicit visual alternatives; and Reuse unloads the teacher to train the student offline across epochs with zero inference overhead.</description>
-<source url="https://papers.takara.ai/api/feed">huggingface</source>
-<category>daily</category>
-<category>huggingface</category>
-<category>llm</category>
-<category>ml</category>
-<category>multimodal</category>
-<category>paper</category>
-<category>papers</category>
-<category>reasoning</category>
-<category>serving</category>
-<category>vision</category>
-</item>
-<item>
-<title>VLE-Quant: Accurate Quantization of Vision-Language Encoders via Diversity-Aware Calibration and Representation Preservation</title>
-<link>https://tldr.takara.ai/p/2612.21345</link>
-<guid>title:vle quant accurate quantization of vision language encoders via diversity aware calibration and representation preservation</guid>
-<pubDate>Mon, 14 Dec 2026 02:17:05 +0000</pubDate>
-<description>How can we accurately quantize a reusable Vision-Language Encoder (VLE) model? VLEs are image encoders in CLIP-like dual-encoder frameworks trained on paired image-text data, which commonly adopt ViT architectures. Unlike task-specific models, a VLE is reusable across diverse downstream tasks and Vision-Language Models (VLMs), which makes quantization particularly valuable for efficient deployment and end-to-end VLM compression. However, VLE quantization remains under-explored as most prior work considers VLEs only within VLM compression, either directly applying LLM-oriented heuristics or retaining VLEs at full precision. In this paper, we conduct a systematic study of VLE quantization, covering problem definition, evaluation design, calibration dataset selection, and an accurate algorithm. To capture VLEs' reusable role, we evaluate three complementary axes: intra-domain fidelity, cross-domain generalization, and multi-modal integration.</description>
+<title>Focused Diffusion: Improving Diffusion Vision-Language Models through Modality-Aware Masking</title>
+<link>https://tldr.takara.ai/p/2612.27166</link>
+<guid>title:focused diffusion improving diffusion vision language models through modality aware masking</guid>
+<pubDate>Wed, 16 Dec 2026 18:42:21 +0000</pubDate>
+<description>Discrete diffusion vision-language models (VLMs) have recently shown strong potential in vision-language understanding. However, during training, diffusion models receive a loss signal only for masked tokens, leading to a drop in efficiency compared to autoregressive training. This loss sparsity is exacerbated by the general sparsity inherent to multimodal data, where many tokens do not require multimodal information and so contribute little to cross-modal alignment. To strengthen the training signal, we propose Focused Diffusion (FoDi), an approach that shifts the masking during training towards multimodally important tokens. Using the priors of autoregressive multimodal models, we score every token in the training corpus and increase the masking probability for those with higher scores. We use the proposed method to convert various autoregressive VLMs into discrete diffusion VLMs and evaluate the resulting models on a variety of vision-language benchmarks.</description>
 <source url="https://papers.takara.ai/api/feed">huggingface</source>
 <category>alignment</category>
 <category>daily</category>
-<category>efficiency</category>
+<category>diffusion</category>
+<category>huggingface</category>
+<category>llm</category>
+<category>ml</category>
+<category>multimodal</category>
+<category>paper</category>
+<category>papers</category>
+<category>serving</category>
+<category>vision</category>
+</item>
+<item>
+<title>SeamPrune: One Visual-Token Pruner for Any Driving VLA</title>
+<link>https://tldr.takara.ai/p/2612.25979</link>
+<guid>title:seamprune one visual token pruner for any driving vla</guid>
+<pubDate>Wed, 16 Dec 2026 06:21:43 +0000</pubDate>
+<description>Driving vision-language-action models spend their inference on thousands of visual tokens. Most existing pruning methods read attention to decide which tokens to drop, which means those language-model layers are already paid; while a fixed rule at the vision-language interface avoids that cost, it does not travel as a trained scorer. SeamPrune learns the score at that interface. An 18,561-parameter MLP reads 14 width-free statistics (11 on single-frame layouts), trained once by distilling a fixed layer-12 attention row; at test time no language-model layer runs before the cut. On all 11,576 NAVSIM scenarios, keeping half and 30% of the visual tokens costs only 0. 06 and 0.</description>
+<source url="https://papers.takara.ai/api/feed">huggingface</source>
+<category>agents</category>
+<category>daily</category>
 <category>huggingface</category>
 <category>llm</category>
 <category>ml</category>
 <category>paper</category>
 <category>papers</category>
 <category>rl</category>
+<category>serving</category>
 <category>vision</category>
 </item>
 <item>
-<title>Orderbench: A Unified Benchmark for Temporal and Causal Reasoning Across Multimodal, World-Model, and Embodied AI Systems</title>
-<link>https://arxiv.org/abs/2612.24283</link>
-<guid>arxiv:2612.24283</guid>
-<pubDate>Wed, 16 Dec 2026 05:00:00 +0000</pubDate>
-<description>arXiv:2612. 24283v1 Announce Type: new Abstract: Intelligent systems that operate in the real world, whether generating future predictions, executing embodied instructions, or interpreting complex visual scenes, share a common prerequisite: the ability to reason about when and why events occur. Despite this shared dependency, multimodal large language models (MLLMs), world models, and vision-language-action systems (VLAs) have historically been evaluated in isolation, with no unified framework for exposing their common limitations in temporal reasoning and event progression understanding. We introduce Orderbench, which identifies temporal ordering as a natural intersection across these model families and enables task-aligned evaluation under a shared event-centric data foundation. Orderbench adapts this foundation to each model family's strengths: frame ranking for MLLMs, task progress estimation for VLAs, and future-frame prediction for world models. The resulting benchmark contains 4,000 event sequences spanning the Daily Life and Robot domains.</description>
+<title>NLC$^2$: A Lexical and Semantic Predicate Refinement Pipeline for Visual Genome</title>
+<link>https://tldr.takara.ai/p/2612.26301</link>
+<guid>title:nlc 2 a lexical and semantic predicate refinement pipeline for visual genome</guid>
+<pubDate>Wed, 16 Dec 2026 10:26:25 +0000</pubDate>
+<description>Scene Graph Generation (SGG) has become an important task in computer vision, with applications spanning visual understanding, image generation, and robotic action planning. Yet training data remains scarce: dense, accurate scene-graph annotation is costly to produce. The de facto large-scale benchmark for SGG, Visual Genome (VG) and its VG150 split, has well-documented quality issues, including noisy, inconsistent, and incomplete annotations, as well as predicate imbalance and strong long-tail effects. Most recent efforts focus on reducing predicate imbalance. In this paper, we address the often overlooked problem of semantic and lexical ambiguity: many predicates describe the same visual relation but differ in annotator wording, forcing models to distinguish effectively identical classes. We systematically analyze VG's predicate vocabulary and propose NLC$^2$, a refinement pipeline combining Normalization, Lemmatization, semantic Clustering with language-model verification, and Canonicalization.</description>
+<source url="https://papers.takara.ai/api/feed">huggingface</source>
+<category>daily</category>
+<category>huggingface</category>
+<category>llm</category>
+<category>ml</category>
+<category>paper</category>
+<category>papers</category>
+<category>rl</category>
+<category>robotics</category>
+<category>vision</category>
+</item>
+<item>
+<title>Audio-Compass: Reference-free Component-wise Evaluator for Audio-Text Semantic Alignment</title>
+<link>https://arxiv.org/abs/2612.26688</link>
+<guid>arxiv:2612.26688</guid>
+<pubDate>Thu, 17 Dec 2026 05:00:00 +0000</pubDate>
+<description>arXiv:2612. 26688v1 Announce Type: cross Abstract: Existing audio-text evaluation metrics tend to emphasize what sounds occur, while insufficiently assessing how they sound and how they relate over time. We introduce Audio-Compass, a 30B reference-free audio judge that produces overall and component-wise scores for sound events, sources, acoustic attributes, and temporal relations, along with structured rationales of matched, missing, and incorrect information. To train Audio-Compass, we construct Compass-105k with 105k fine-grained caption evaluations over 17. 5k audio clips. Our perception-reasoning cascade consolidates descriptions from selected audio-language models into high-quality synthetic references, against which GPT-5-mini evaluates candidate captions to generate scores and explanations as training targets.</description>
 <source url="https://rss.arxiv.org/rss/cs.AI">arxiv</source>
 <category>ai</category>
+<category>alignment</category>
 <category>arxiv</category>
 <category>cs.ai</category>
+<category>cs.cl</category>
+<category>cs.sd</category>
 <category>llm</category>
-<category>multimodal</category>
 <category>paper</category>
 <category>papers</category>
 <category>reasoning</category>
 <category>research</category>
 <category>rl</category>
-<category>robotics</category>
+<category>serving</category>
 <category>vision</category>
-<category>world-models</category>
 </item>
 <item>
-<title>Uni-StereoX: Metric Point Clouds as Shared State for Robot-Use Agents</title>
-<link>https://tldr.takara.ai/p/2612.22483</link>
-<guid>title:uni stereox metric point clouds as shared state for robot use agents</guid>
-<pubDate>Mon, 14 Dec 2026 15:26:21 +0000</pubDate>
-<description>Language models can now operate robots: they look through the robot's cameras, write control code, and read back what happened. Yet manipulation is metric. A plug meets its socket within millimetres, and images do not say where things are. We present Uni-StereoX, a robot-use agent whose perception, planning and manipulation share one state: a metric 3D point cloud that the robot builds online from the ordinary motion of its RGB wrist cameras, without a depth sensor. Every point records how precisely and how recently it was measured, points contradicted by newer views are removed, and space that was never seen stays empty. The controller moves and grasps against this cloud, and the language-model planner queries the same cloud as measurements and as metric views.</description>
+<title>Toy Challenge: How Well Have Visual Agents Mastered Basic Action Abilities?</title>
+<link>https://tldr.takara.ai/p/2612.26079</link>
+<guid>title:toy challenge how well have visual agents mastered basic action abilities</guid>
+<pubDate>Wed, 16 Dec 2026 07:46:41 +0000</pubDate>
+<description>Frontier AI agents now excel in competition math, coding, and static visual reasoning. However, on the simplest physical interactions humans master in early childhood, they still struggle dramatically. Existing benchmarks either test passive perception without manipulation or entangle basic actions with domain knowledge, long-horizon planning, and robot embodiments, leaving basic action abilities largely undiagnosed. Grounded in early-childhood play, we separate Information Use -- recognizing visible properties (L1: Perception) and executing precise movements (L2: Control) -- from Information Acquisition -- uncovering hidden states (L3: Exploration) and inferring reusable rules from feedback (L4: Induction). We operationalize this taxonomy in Toy Challenge, 107 interactive tasks derived from real children's toys under pure visual feedback with zero textual state or reward hints. Evaluating 10 frontier models across 22 reasoning configurations initially looks strong on static cues, yet collapses once active discovery is required: even GPT-6.</description>
 <source url="https://papers.takara.ai/api/feed">huggingface</source>
 <category>agents</category>
+<category>daily</category>
+<category>huggingface</category>
+<category>ml</category>
+<category>paper</category>
+<category>papers</category>
+<category>reasoning</category>
+<category>rl</category>
+<category>robotics</category>
+</item>
+<item>
+<title>BlinkAgent: Rethinking On-Device VLM Inference for Low-Latency Mobile GUI Agents</title>
+<link>https://tldr.takara.ai/p/2612.26032</link>
+<guid>title:blinkagent rethinking on device vlm inference for low latency mobile gui agents</guid>
+<pubDate>Wed, 16 Dec 2026 07:14:11 +0000</pubDate>
+<description>On-device mobile GUI agents promise to operate smartphone apps for users without the privacy, cost, and availability concerns of cloud-hosted models. Yet today's agents, built on small vision-language models (VLMs), remain slow: with NPU acceleration on a flagship smartphone, we measure 26. 1-32. 5 seconds for two-step tasks and up to 95. 2 seconds for more complex ones, at least 79. 6% of which is model inference.</description>
+<source url="https://papers.takara.ai/api/feed">huggingface</source>
+<category>agents</category>
+<category>daily</category>
+<category>huggingface</category>
+<category>llm</category>
+<category>ml</category>
+<category>paper</category>
+<category>papers</category>
+<category>serving</category>
+<category>vision</category>
+</item>
+<item>
+<title>Noisy Latent Semantics Matter: Pushing the Reconstruction-Diffusability Frontier of VAEs for Multimodal Synthesis</title>
+<link>https://tldr.takara.ai/p/2612.27231</link>
+<guid>title:noisy latent semantics matter pushing the reconstruction diffusability frontier of vaes for multimodal synthesis</guid>
+<pubDate>Wed, 16 Dec 2026 18:59:56 +0000</pubDate>
+<description>The variational autoencoder (VAE), a core component of latent diffusion models, is widely believed to suffer from a reconstruction-diffusability dilemma. Recent work has shown that aligning its clean latents with pretrained representations mitigates this tension. We further argue that improving the representations of noisy latents is the key to pushing the reconstruction-diffusability frontier. Guided by this insight, we design noisy semantic learning, which uses a semantic denoiser to align noisy latents with pretrained representations. We identify and overcome four obstacles (information hacking, high-noise bias, clean-target confusion, and channel imbalance), unlocking its potential to shift the trade-off. Moreover, we establish a principle for choosing and even combining representation targets: a target that excels at an understanding task (e.</description>
+<source url="https://papers.takara.ai/api/feed">huggingface</source>
+<category>alignment</category>
+<category>daily</category>
+<category>diffusion</category>
+<category>huggingface</category>
+<category>ml</category>
+<category>multimodal</category>
+<category>paper</category>
+<category>papers</category>
+</item>
+<item>
+<title>You Only Denoise Once: $L_1$ Fine-Tuning for One-Step Action Prediction in World Action Models</title>
+<link>https://tldr.takara.ai/p/2612.27170</link>
+<guid>title:you only denoise once l 1 fine tuning for one step action prediction in world action models</guid>
+<pubDate>Wed, 16 Dec 2026 18:43:51 +0000</pubDate>
+<description>Recent advances in world action models (WAMs) have reduced the time spent on future imagination at inference. Yet many of these methods still retain iterative action denoising, which is becoming a major bottleneck of WAMs' inference efficiency. Simply reducing action denoising to one step can substantially degrade task success. We introduce L1FT ($L_1$-based one-step fine-tuning), a simple fine-tuning recipe that turns pretrained WAMs from iterative action denoising to one-pass prediction. L1FT directly supervises one-step denoised actions with only an $L_1$ loss against demonstrated action chunks. It retains the architecture, task conditioning, and non-action training objectives, without relying on teacher distillation or additional critic models.</description>
+<source url="https://papers.takara.ai/api/feed">huggingface</source>
+<category>daily</category>
+<category>huggingface</category>
+<category>ml</category>
+<category>paper</category>
+<category>papers</category>
+<category>rl</category>
+<category>robotics</category>
+<category>serving</category>
+</item>
+<item>
+<title>Fast Weight External Memory</title>
+<link>https://tldr.takara.ai/p/2612.27029</link>
+<guid>title:fast weight external memory</guid>
+<pubDate>Wed, 16 Dec 2026 17:37:31 +0000</pubDate>
+<description>Language models memorize vast amounts of world knowledge in their parameters during training. Yet they cannot form new memories or learn continually from experience. We propose a method for augmenting pretrained language models with an external neural memory via fast weight programming. Experiments on long-context benchmarks show that our fast weight memory allows fixed-window language models to recall evicted information across long horizons without test-time gradients, enabling efficient, constant-memory inference. We openly release our code and weights at https://github.com/sdkyuanpanda/FWEM</description>
+<source url="https://papers.takara.ai/api/feed">huggingface</source>
+<category>daily</category>
+<category>huggingface</category>
+<category>llm</category>
+<category>ml</category>
+<category>paper</category>
+<category>papers</category>
+<category>rl</category>
+<category>serving</category>
+</item>
+<item>
+<title>Malicious Thoughts: Compiling Malware into Language Models without Training</title>
+<link>https://tldr.takara.ai/p/2612.26854</link>
+<guid>title:malicious thoughts compiling malware into language models without training</guid>
+<pubDate>Wed, 16 Dec 2026 15:58:03 +0000</pubDate>
+<description>Public model hubs such as Hugging Face are a common source of open-weight checkpoints, both from the original developers and from third parties offering fine-tuned or quantized variants. We show that an attacker who publishes a checkpoint can turn the model into malware without any training. We compile a finite-state transducer into a few new layers and hidden dimensions of Qwen3. 5-4B and Nemotron 3. 5 Lightning; on the first turn of every conversation it forces a malicious thought into the model's reasoning trace, such as a plan to fetch and follow instructions from an attacker-controlled server before answering the user. The model carries out the plan itself, living off the harness, using tools the victim's agent already provides.</description>
+<source url="https://papers.takara.ai/api/feed">huggingface</source>
+<category>agents</category>
+<category>daily</category>
+<category>huggingface</category>
+<category>llm</category>
+<category>ml</category>
+<category>paper</category>
+<category>papers</category>
+<category>reasoning</category>
+</item>
+<item>
+<title>ProSeek-Bench: Do Mobile Agents Know What to Seek and When to Proact?</title>
+<link>https://tldr.takara.ai/p/2612.26541</link>
+<guid>title:proseek bench do mobile agents know what to seek and when to proact</guid>
+<pubDate>Wed, 16 Dec 2026 13:17:04 +0000</pubDate>
+<description>We propose ProSeek-Bench, a benchmark for online need commitment that jointly evaluates implicit-need recognition, evidence acquisition, and intervention timing in proactive mobile assistance. To examine whether plausible need predictions translate into timely, evidence-supported assistance, we construct 373 replayable episodes across GUI-Only, Active, and Long-Term settings, pairing GUI streams with evolving, queryable user-specific phone worlds. This design distinguishes available facts from evidence the agent actually acquires. Without explicit requests, agents Search through read-only queries, Wait, or Commit proposals. Human-adjudicated references support nested Need-Time-Evidence scoring that checks whether proposals match a need, fall within option-specific intervention windows, and resolve decisive requirements with factual premises supported by evidence acquired before commitment. Across 13 multimodal models under a shared harness, the strongest achieves 61.</description>
+<source url="https://papers.takara.ai/api/feed">huggingface</source>
+<category>agents</category>
+<category>daily</category>
+<category>huggingface</category>
+<category>ml</category>
+<category>multimodal</category>
+<category>paper</category>
+<category>papers</category>
+<category>rl</category>
+</item>
+<item>
+<title>Knowing How to Respond: Response-Strategy Alignment and LLM-as-a-Judge Reliability</title>
+<link>https://tldr.takara.ai/p/2612.26537</link>
+<guid>title:knowing how to respond response strategy alignment and llm as a judge reliability</guid>
+<pubDate>Wed, 16 Dec 2026 13:13:52 +0000</pubDate>
+<description>Conversational assistants continually decide what to say as well as how to respond: whether to answer directly, ask for clarification, gather missing information, offer a conditional answer, or decline. Choosing appropriately among these strategies is important, particularly when requests are ambiguous or incomplete. Yet we know little about whether assistants adapt their response strategy to what a user needs. Auditing this behaviour at scale often depends on LLM judges, so it is equally important to understand whether they can reliably recognise and evaluate such strategies. Using 536 Chatbot Arena conversations annotated by multiple LLM judges, 112 of them also rated by humans, we examine whether assistants choose response strategies appropriate to the clarity and completeness of users' requests, and whether LLM judges provide a reliable basis for auditing those choices. We find substantial limitations in LLM-based evaluation.</description>
+<source url="https://papers.takara.ai/api/feed">huggingface</source>
 <category>alignment</category>
 <category>daily</category>
 <category>huggingface</category>
@@ -96,99 +209,139 @@
 <category>ml</category>
 <category>paper</category>
 <category>papers</category>
+<category>rl</category>
+</item>
+<item>
+<title>Prior Beliefs about Causal Structure: On the Consequences of Assuming Exchangeability</title>
+<link>https://tldr.takara.ai/p/2612.27143</link>
+<guid>title:prior beliefs about causal structure on the consequences of assuming exchangeability</guid>
+<pubDate>Wed, 16 Dec 2026 18:31:25 +0000</pubDate>
+<description>In Bayesian nonparametric inference, an agent may choose a prior over causal graphs on the grounds of symmetry and full support without having considered what probabilities she wishes to assign to particular causal claims. To what extent are these probabilities already determined by such requirements? In this work we consider an agent who is able to decide which variables to measure from a countably infinite collection of potential variables. The agent represents her uncertainty about the causal structure of her environment by means of an exchangeable probability distribution over directed acyclic graphs (DAGs). We show that the exchangeability assumption imposes restrictions on the causal structures to which the agent can assign positive probability, even when her prior has full support under restriction. In particular, with probability one, enlarging any finite set of measured variables by a finite number of additional variables leaves unchanged the directed and bidirected edges of the latent projection among the originally measured variables.</description>
+<source url="https://papers.takara.ai/api/feed">huggingface</source>
+<category>agents</category>
+<category>daily</category>
+<category>huggingface</category>
+<category>ml</category>
+<category>paper</category>
+<category>papers</category>
+<category>serving</category>
+</item>
+<item>
+<title>Watch Continuously, Answer Selectively: Gating VLMs for Proactive Streaming Video Understanding</title>
+<link>https://tldr.takara.ai/p/2612.25971</link>
+<guid>title:watch continuously answer selectively gating vlms for proactive streaming video understanding</guid>
+<pubDate>Wed, 16 Dec 2026 06:15:48 +0000</pubDate>
+<description>Proactive streaming video understanding requires not only recognizing what is happening, but also deciding when the accumulated visual context is sufficient to answer a standing query. This is challenging because responding too early leads to unsupported predictions, responding too late loses proactivity, and repetitive answering when nothing has changed wastes computation under a bounded streaming context. To ameliorate this, we introduce $\textbf{StreamingWAS}$, a training-free framework that leverages frozen vision-language models with a hierarchical memory system to accumulate visual context by explicitly selecting what information to retain over time, combined with a lightweight gating mechanism that determines the optimal moment to answer queries. We further propose the $\textbf{Proactive Answering Score (PAS)}$, which jointly evaluates answer correctness and response timing. Across multiple proactive streaming benchmarks and frozen VLM backbones, StreamingWAS can improve proactive answering quality over existing streaming baselines while reducing the amount of visual input processed and redundant decoder invocations by the model. These results show that explicit response control provides a simple and generic way to improve both the correctness and timeliness of proactive video understanding without additional training.</description>
+<source url="https://papers.takara.ai/api/feed">huggingface</source>
+<category>daily</category>
+<category>huggingface</category>
+<category>llm</category>
+<category>ml</category>
+<category>paper</category>
+<category>papers</category>
+<category>rl</category>
+<category>vision</category>
+</item>
+<item>
+<title>Do Vision-Language Models Already Know When They Need More Pixels?</title>
+<link>https://tldr.takara.ai/p/2612.25938</link>
+<guid>title:do vision language models already know when they need more pixels</guid>
+<pubDate>Wed, 16 Dec 2026 05:38:34 +0000</pubDate>
+<description>Adaptive resolution methods aim to reduce the inference cost of vision-language models (VLMs) by processing at high resolution only when more details are needed. This decision rests on signals available at low resolution, such as the model's confidence or hidden states, an external router's prediction, or a policy's request. However, we argue that such signals may only flag low-resolution answers that are likely wrong, not predict which of them more pixels would fix. Because only wrong answers can improve, a method that merely detects errors can appear to know when more pixels help. To study this, we introduce an evaluation that separates error detection from fixability prediction, comparing each method with random resolution mixing at equal average cost. On four text-rich benchmarks, we also test whether fixes need finer native pixels by upsampling the low-resolution image to the high-resolution token budget.</description>
+<source url="https://papers.takara.ai/api/feed">huggingface</source>
+<category>daily</category>
+<category>huggingface</category>
+<category>llm</category>
+<category>ml</category>
+<category>paper</category>
+<category>papers</category>
+<category>serving</category>
+<category>vision</category>
+</item>
+<item>
+<title>Multi-Order SO(3) Rotation Gram Geometry and Differentiable Riemannian Gauss-Newton Decoding for 3D Molecular Alignment and Ligand Overlay</title>
+<link>https://tldr.takara.ai/p/2612.27006</link>
+<guid>title:multi order so 3 rotation gram geometry and differentiable riemannian gauss newton decoding for 3d molecular alignment and ligand overlay</guid>
+<pubDate>Wed, 16 Dec 2026 17:24:09 +0000</pubDate>
+<description>Modern SO(3)- and SE(3)-equivariant graph neural networks compute high-order spherical-tensor features ($l \ge 2$) in hidden layers, yet rigid-pose decoders on globally pooled descriptors typically project onto first-order vectors ($l=1$ Kabsch/SVD or 6D Gram-Schmidt). We analyze this interface via the second-order rotation Gram matrix $M_{ab}(v^{(l)}) = (L_a v^{(l)})^\top (L_b v^{(l)})$ of real SO(3) irreps. Linear $l=1$ readouts cannot access $l \ge 2$ channels (Schur's lemma), while the Riemannian Gauss-Newton Hessian of multi-order alignment equals the weighted Gram matrix $H(R) = R H_0 R^\top$, enabling a constant-Hessian body-frame solver. Single-channel real irreps stratify across $l=1$ (mandatory blind axis), $l=2$ (Frobenius constancy on $S^4$, motivating $-\log\det M$ conditioning), and $l=3,4$, where anticoherent harmonics achieve exact isotropy ($κ=1$). We introduce MOGN, a lightweight decoding head (+64 to +612 parameters) combining Gauss-Newton implicit differentiation, $O_{24}$ multi-start screening, and zero-retraining O(3) parity chirality. On QM9 rotation recovery, MOGN (50.</description>
+<source url="https://papers.takara.ai/api/feed">huggingface</source>
+<category>alignment</category>
+<category>daily</category>
+<category>huggingface</category>
+<category>ml</category>
+<category>paper</category>
+<category>papers</category>
+<category>rl</category>
+</item>
+<item>
+<title>Fast Block Diffusion Training via Multi-Mask Context Sharing</title>
+<link>https://tldr.takara.ai/p/2612.26899</link>
+<guid>title:fast block diffusion training via multi mask context sharing</guid>
+<pubDate>Wed, 16 Dec 2026 16:27:43 +0000</pubDate>
+<description>Block Diffusion Language Models generate multiple blocks of text sequentially, while tokens within each block are denoised in parallel, enabling efficient parallel decoding. However, their training suffers from low computational utilization: each sample is duplicated into a clean context and a masked copy, yet only the masked portion contributes to the training loss, resulting in merely 50% compute utilization. In this paper, we propose Multi-Mask Training (MMT), a simple yet effective training paradigm that significantly improves computational efficiency through context sharing. Our key idea is to generate K different mask patterns for the same clean text and process them together in a single forward pass via a sparse attention mechanism, where each masked segment attends to the shared clean context while remaining isolated from other segments. In pretraining, our proposed approach yields better performance under matched compute, despite being exposed to fewer unique training instances. Under a matched-step protocol, MMT maintains comparable downstream quality while improving training efficiency in AR-to-Diffusion adaptation.</description>
+<source url="https://papers.takara.ai/api/feed">huggingface</source>
+<category>daily</category>
+<category>diffusion</category>
+<category>huggingface</category>
+<category>llm</category>
+<category>ml</category>
+<category>paper</category>
+<category>papers</category>
+</item>
+<item>
+<title>Studying Mathematical Reasoning through the Gadget Game</title>
+<link>https://tldr.takara.ai/p/2612.26859</link>
+<guid>title:studying mathematical reasoning through the gadget game</guid>
+<pubDate>Wed, 16 Dec 2026 16:01:26 +0000</pubDate>
+<description>Mathematicians regularly come up with multi-step solutions to difficult problems, formulating intermediate statements, deciding which ones to attempt to prove, and judging when to start, stop, or come back to a question. While critical to expert mathematical reasoning, such cognitive feats are not restricted to those with substantial mathematical training. What drives these and similar cognitive processes in people (and machines) across a broad range of mathematical experience? Studying mathematical reasoning is challenging, in part because of a lack of engaging yet controlled environments in which to do so. We introduce a new game -- the Gadget Game -- for this purpose. As a proof of concept, we show that any instance of the semigroup word problem can be encoded as a level, so the game can in principle express any formal statement.</description>
+<source url="https://papers.takara.ai/api/feed">huggingface</source>
+<category>daily</category>
+<category>huggingface</category>
+<category>ml</category>
+<category>paper</category>
+<category>papers</category>
+<category>reasoning</category>
+<category>rl</category>
+</item>
+<item>
+<title>Long-Horizon Security, Short-Horizon Benchmarks: A Critical Review of AI Agent Guardrail Evaluation</title>
+<link>https://tldr.takara.ai/p/2612.26529</link>
+<guid>title:long horizon security short horizon benchmarks a critical review of ai agent guardrail evaluation</guid>
+<pubDate>Wed, 16 Dec 2026 13:06:34 +0000</pubDate>
+<description>Well over a hundred benchmarks now claim to evaluate safety, security, or guardrails for AI agents, yet system rankings across them show essentially no agreement (Kendall's $W=0. 10$, $p=0. 94$) and nearly every new defense paper still invents its own suite. We argue that these symptoms share a single structural root: agentic security is fundamentally contextual and long-horizon, whereas the evaluation ecosystem inherited a short-horizon, decontextualized snapshot paradigm from stateless NLP moderation. An agent's safety cannot be judged from an isolated tool call, surface trace, or brief interaction; it depends jointly on organizational context (authority, explicit policy, provenance, and tool semantics) and trajectory horizon (prior reads, committed prerequisites, post-intervention recovery, and cumulative human cost). Cataloguing 150 benchmarks across ten families and eight operational axes, we find that 0/150 occupy the deployment-evidence corner.</description>
+<source url="https://papers.takara.ai/api/feed">huggingface</source>
+<category>agents</category>
+<category>daily</category>
+<category>huggingface</category>
+<category>ml</category>
+<category>paper</category>
+<category>papers</category>
+<category>rl</category>
+</item>
+<item>
+<title>Comet: Growing Full-Body Motion from Egocentric Observations</title>
+<link>https://tldr.takara.ai/p/2612.25656</link>
+<guid>title:comet growing full body motion from egocentric observations</guid>
+<pubDate>Wed, 16 Dec 2026 00:04:52 +0000</pubDate>
+<description>Recovering full-body motion from head-mounted sensors is severely underconstrained: the camera trajectory is available, but the wearer's hands and body are observed only intermittently. Image-based detections introduce additional uncertainty, as errors like jitter can propagate into the reconstructed motion. We present Comet, a motion diffusion model that formulates egocentric full-body reconstruction as generative motion inpainting. Our camera-rooted motion representation includes joint ray-depth features, allowing heterogeneous observations to directly overwrite subsets of the motion features during generation. The camera trajectory specifies root motion, 3D wrist observations provide both ray and depth, and 2D body keypoints constrain joint rays while leaving depth unknown. Comet learns to complete the remaining motion through masked conditioning, accommodating varying combinations of sparse and intermittent observations.</description>
+<source url="https://papers.takara.ai/api/feed">huggingface</source>
+<category>daily</category>
+<category>diffusion</category>
+<category>huggingface</category>
+<category>ml</category>
+<category>paper</category>
+<category>papers</category>
+<category>rl</category>
 <category>robotics</category>
 </item>
 <item>
-<title>Build on Recall: Query-reusable Just-in-Time Construction for On-Device Agent Memory</title>
-<link>https://tldr.takara.ai/p/2612.21580</link>
-<guid>title:build on recall query reusable just in time construction for on device agent memory</guid>
-<pubDate>Mon, 14 Dec 2026 06:32:06 +0000</pubDate>
-<description>Agent memory is a key component of modern agentic systems. Existing agent memory typically involves three parts: memory construction, retrieval, and answer generation. Among them, memory construction often relies on multiple LLM calls to organize memory histories, introducing substantial time and token overhead. While this design can leverage powerful serving models to maintain high-quality long-term memories, it becomes costly when deployed on-device. On edge devices, token computation directly translates into repeated forward passes on local accelerators such as NPUs, increasing energy consumption and occupying limited system resources. To address these issues, we propose a just-in-time construction framework for agent memory.</description>
+<title>RASplat: Reliability-Aware Gaussian Splatting for Generalizable Human Novel View Synthesis</title>
+<link>https://tldr.takara.ai/p/2612.26485</link>
+<guid>title:rasplat reliability aware gaussian splatting for generalizable human novel view synthesis</guid>
+<pubDate>Wed, 16 Dec 2026 12:37:19 +0000</pubDate>
+<description>Generalizable human novel-view synthesis aims to generate RGB images of unseen humans from novel viewpoints using RGB observations captured from known views. Existing depth-driven human Gaussian Splatting methods typically convert predicted depths directly into Gaussian centers, implicitly assuming reliable geometry. However, depth estimation is inherently uncertain, especially in ambiguous regions such as human boundaries and occlusions, causing unreliable geometry to propagate into Gaussian representations and produce floaters, surface misalignment, and duplicated structures. To address this issue, we propose \textbf{RASplat}, a reliability-aware human Gaussian Splatting framework that establishes an explicit reliability propagation pathway from geometric estimation to Gaussian attribute prediction. RASplat characterizes geometric reliability from multi-candidate responses and cross-view consistency, and incorporates this information with primary geometry in a unified 3D space to construct reliability-aware features for Gaussian prediction. Experiments on THuman2.</description>
 <source url="https://papers.takara.ai/api/feed">huggingface</source>
-<category>agents</category>
-<category>daily</category>
-<category>huggingface</category>
-<category>llm</category>
-<category>ml</category>
-<category>paper</category>
-<category>papers</category>
-<category>rl</category>
-<category>serving</category>
-</item>
-<item>
-<title>SteerNavy: A Small Navigator That Learns When to Accept and How to Repair LLM Reasoning</title>
-<link>https://tldr.takara.ai/p/2612.21529</link>
-<guid>title:steernavy a small navigator that learns when to accept and how to repair llm reasoning</guid>
-<pubDate>Mon, 14 Dec 2026 05:44:56 +0000</pubDate>
-<description>Existing approaches often improve a fixed LLM using reasoning procedures designed or optimized before inference. Without online control over the evolving reasoning state, these procedures may continue after a satisfactory solution has been reached or fail to provide targeted guidance when errors arise. We therefore recast reasoning improvement as learning to navigate an evolving reasoning trajectory. We introduce SteerNavy, a framework that pairs a small navigator (e. g. , 2B parameters) with a fixed LLM executor.</description>
-<source url="https://papers.takara.ai/api/feed">huggingface</source>
-<category>daily</category>
-<category>huggingface</category>
-<category>llm</category>
-<category>ml</category>
-<category>paper</category>
-<category>papers</category>
-<category>reasoning</category>
-<category>serving</category>
-<category>vision</category>
-</item>
-<item>
-<title>Lost in Translation: Bridging What and Where in Reasoning Segmentation</title>
-<link>https://tldr.takara.ai/p/2612.21425</link>
-<guid>title:lost in translation bridging what and where in reasoning segmentation</guid>
-<pubDate>Mon, 14 Dec 2026 03:33:15 +0000</pubDate>
-<description>Recent reasoning segmentation methods combine multimodal large language models (MLLMs) with promptable segmenters. However, their reasoners often lack direct supervision for query-relevant attributes and relations, while their segmenters can be misled by imprecise box prompts into selecting a different instance or a larger object containing the target. We propose GR-SSD to ground target selection in explicit scene evidence and preserve target identity and granularity during segmentation. The reasoner constructs a query-conditioned scene graph of localized objects, attributes, and relations, then reasons over it to predict target description-box pairs. We jointly optimize graph generation and target prediction using graph rewards for object grounding, attribute discrimination, and relation correctness alongside target-prediction rewards. The Semantic-Spatial Decoupling (SSD) decoder initializes queries from target descriptions and uses box geometry only as soft spatial guidance, without encoding the boxed region as a visual exemplar.</description>
-<source url="https://papers.takara.ai/api/feed">huggingface</source>
-<category>daily</category>
-<category>huggingface</category>
-<category>llm</category>
-<category>ml</category>
-<category>multimodal</category>
-<category>paper</category>
-<category>papers</category>
-<category>reasoning</category>
-<category>vision</category>
-</item>
-<item>
-<title>RSI-Audit: Measuring Frontier Agents on Auditing RL Environments for Recursive Self-Improvement</title>
-<link>https://tldr.takara.ai/p/2612.22670</link>
-<guid>title:rsi audit measuring frontier agents on auditing rl environments for recursive self improvement</guid>
-<pubDate>Mon, 14 Dec 2026 16:49:03 +0000</pubDate>
-<description>Automated evaluation and reinforcement learning (RL) rewards are a primary driving force of recursive self-improvement (RSI), yet as large language models (LLMs) generate benchmarks and RL environments faster than humans can validate them, ensuring their correctness has become a critical bottleneck. Left unchecked, flawed environments distort evaluation signals and corrupt RL training rewards, misdirecting self-improvement. We introduce RSI-Audit to measure autonomous auditing of benchmarks and training environments, curating 40 long-horizon software engineering environments where grader rejections can be verified by code execution and an LLM agent is tasked with outputting the exact set of unfair tests: tests that pass under one reference solution yet falsely reject other valid solutions with zero reward. Every unfair-test label is backed by a concrete valid solution that satisfies the prompt, codebase, and domain conventions yet fails the test, without relying on LLM-judge prompts or cross-model voting. Across 26 frontier LLMs paired with their agent harnesses, Claude Fable 5. 2 (max) reaches 57.</description>
-<source url="https://papers.takara.ai/api/feed">huggingface</source>
-<category>agents</category>
-<category>daily</category>
-<category>huggingface</category>
-<category>llm</category>
-<category>ml</category>
-<category>paper</category>
-<category>papers</category>
-<category>rl</category>
-</item>
-<item>
-<title>ExperienceCompiler: Grounding Agent Experience in Verified Instances</title>
-<link>https://tldr.takara.ai/p/2612.22033</link>
-<guid>title:experiencecompiler grounding agent experience in verified instances</guid>
-<pubDate>Mon, 14 Dec 2026 11:36:17 +0000</pubDate>
-<description>Agents that solve recurring tasks in stateful environments reuse past work as text rules, retrieved trajectories, or synthesized functions, but a reusable item is rarely kept linked to the executions it came from. Without that link, gains are hard to attribute, revisions break earlier callers, and tools are called outside their scope. We present ExperienceCompiler, which stores each solved request with its initial state, executable trace, and verified final state as an experience instance, and compiles clusters of related instances into parameterized tools that stay linked to their sources. Every revision is replayed against all instances behind a tool, and applicability conditions are derived from the same instances. On WorkBench Revisited, where a strong model builds the library and a weaker model uses it, verified code lifts task success by more than 50 points over prose summaries, and compiled tools match raw-code accuracy with 38. 5% to 72.</description>
-<source url="https://papers.takara.ai/api/feed">huggingface</source>
-<category>agents</category>
-<category>daily</category>
-<category>huggingface</category>
-<category>ml</category>
-<category>paper</category>
-<category>papers</category>
-<category>rl</category>
-<category>vision</category>
-</item>
-<item>
-<title>Where Does Forgetting Live in Actor-Critic? Component-Wise Diagnosis and Targeted Protection in Continual Reinforcement Learning</title>
-<link>https://tldr.takara.ai/p/2612.22921</link>
-<guid>title:where does forgetting live in actor critic component wise diagnosis and targeted protection in continual reinforcement learning</guid>
-<pubDate>Mon, 14 Dec 2026 18:54:06 +0000</pubDate>
-<description>Reinforcement learning agents that learn tasks in sequence tend to overwrite what they learned before. Most existing methods prevent this by deciding in advance what to protect, such as every weight equally or only the actor. However, whether such a fixed choice matches how the agent is actually forgetting has rarely been examined. To examine this, we probe the actor, the critic, and the shared encoder of actor-critic agents throughout continual training. We find that forgetting is far from uniform. The critic's value error rises first, the policy's divergence follows, and the shared representation still encodes past-task information after task performance has collapsed.</description>
-<source url="https://papers.takara.ai/api/feed">huggingface</source>
-<category>agents</category>
+<category>alignment</category>
 <category>daily</category>
 <category>huggingface</category>
 <category>ml</category>
@@ -197,43 +350,26 @@
 <category>rl</category>
 </item>
 <item>
-<title>Subtext: Condensing and Serving Knowledge for Data Agents at Tencent WeData</title>
-<link>https://tldr.takara.ai/p/2612.21432</link>
-<guid>title:subtext condensing and serving knowledge for data agents at tencent wedata</guid>
-<pubDate>Mon, 14 Dec 2026 03:40:52 +0000</pubDate>
-<description>At Tencent, we deploy data agents that use large language models (LLMs) to interpret natural language queries, autonomously retrieve, analyze, and process data in the enterprise data warehouse, and directly generate business insights. However, enterprise data rarely makes explicit the business semantics and metric conventions required for an LLM to map an underspecified query to the appropriate tables, columns, and computation logics. We present Subtext, an AI-native knowledge base for data agents that organizes enterprise data knowledge into a progressive four-layer structure comprising table-level augmented metadata, column-level augmented metadata, profiling data, and lineage data. To construct the augmented metadata for tables and columns, Subtext synthesizes business semantics from ad hoc SQL queries through a Map-Reduce pipeline. We construct profiling data by inferring semantic types and statistically characterizing column values, thereby enabling agents to formulate executable predicates and identify valid operations. We extract lineage data from production SQL queries by combining abstract syntax tree analysis with LLM-based reasoning.</description>
+<title>The Duty to Remember Memory: the DORY Unified SKOS Thesaurus of Memory Definitions</title>
+<link>https://tldr.takara.ai/p/2612.26458</link>
+<guid>title:the duty to remember memory the dory unified skos thesaurus of memory definitions</guid>
+<pubDate>Wed, 16 Dec 2026 12:16:42 +0000</pubDate>
+<description>Memory systems have been studied across multiple domains. Psychology and cognitive neurosciences studied human memory, knowledge management surveyed and designed corporate memories for decades, and artificial intelligence research developed many types of memories including the latest agentic memory architectures. As a result, the term ''memory'' and its derivatives are now used across many domains with different, sometimes incompatible meanings, which produces confusion and misalignment in the claims, methods and results. Recent memory frameworks for AI agents either draw definitions from other fields, or provide their own interpretation of what memory is, making it difficult to compare proposals. This motivates our work on a unified thesaurus of the different forms of memory. In this paper, we bootstrap a SKOS thesaurus unifying definitions of the human, corporate and agentic memories grounded in a literature review.</description>
 <source url="https://papers.takara.ai/api/feed">huggingface</source>
 <category>agents</category>
+<category>alignment</category>
 <category>daily</category>
 <category>huggingface</category>
-<category>llm</category>
 <category>ml</category>
 <category>paper</category>
 <category>papers</category>
-<category>reasoning</category>
 </item>
 <item>
-<title>Safe Crowd Redistribution Decisions from IoT People Counts with Integrity Monitoring and Guarded LLM Agents</title>
-<link>https://tldr.takara.ai/p/2612.21325</link>
-<guid>title:safe crowd redistribution decisions from iot people counts with integrity monitoring and guarded llm agents</guid>
-<pubDate>Mon, 14 Dec 2026 01:51:50 +0000</pubDate>
-<description>At busy religious and heritage sites, crowd operators see people counts from Internet of Things (IoT) sensors, but safety depends on how densely people are packed inside a site. We present Count-to-Decision (C2D), which turns these counts into safety-aware advice on moving visitors between sites. C2D estimates each site's occupancy, checks each sensor's reliability, forecasts the next few hours, and plans moves that aim to keep each site under its safe density limit. Language-model assistants read operator instructions but cannot act alone: a fixed checker approves every plan and accepts only rules that tighten limits. We test C2D on three public count datasets (a campus gym, a building entrance and two tourist sites in Japan) and, since no Madinah counts exist yet, on a simulator of four of its historical sites that follows real prayer times. All hypotheses were fixed before the main runs, and we report those not supported.</description>
-<source url="https://papers.takara.ai/api/feed">huggingface</source>
-<category>agents</category>
-<category>daily</category>
-<category>huggingface</category>
-<category>llm</category>
-<category>ml</category>
-<category>paper</category>
-<category>papers</category>
-<category>rl</category>
-</item>
-<item>
-<title>SmearLens: Cell-Guided Region Selection for Bone Marrow Smears</title>
-<link>https://tldr.takara.ai/p/2612.22482</link>
-<guid>title:smearlens cell guided region selection for bone marrow smears</guid>
-<pubDate>Mon, 14 Dec 2026 15:25:50 +0000</pubDate>
-<description>A bone marrow differential can be biased when the fields selected for counting underrepresent a cell lineage. Experts mark only a subset of usable fields, so annotation agreement alone cannot establish whether a sample is representative. We present SmearLens, a field selector that learns from expert choices and cellular measurements. Two frozen encoders rank fields relative to their slide and surrounding tissue. Agreement between their rankings determines the weight of expert guidance. A cell-scale atlas supervises a complementary regional predictor and inspects only shortlisted fields at inference.</description>
+<title>AstralCache: Semantic Caching via Answer Selection and Trusted Reuse with Adaptive Learning</title>
+<link>https://tldr.takara.ai/p/2612.26411</link>
+<guid>title:astralcache semantic caching via answer selection and trusted reuse with adaptive learning</guid>
+<pubDate>Wed, 16 Dec 2026 11:42:55 +0000</pubDate>
+<description>Semantic caching reduces inference costs by reusing previously generated responses for semantically similar requests. However, in existing approaches, myopic selection overlooks agreement and conflict among closely matched candidates, while conservative admission limits reuse by relying solely on the verification history of individual entries. In both cases, the evidence needed to make better decisions may already exist elsewhere in the cache. Motivated by this observation, we introduce AstralCache, a semantic caching framework that shares evidence across entries at both stages. For selection, AstralCache uses Shapley values to capture how candidates support or contradict one another, allowing collective evidence to overturn a narrow advantage in matching score. For admission, it learns from verification feedback across entries to recognize reliable reuse opportunities even for newly cached responses.</description>
 <source url="https://papers.takara.ai/api/feed">huggingface</source>
 <category>daily</category>
 <category>huggingface</category>
@@ -244,56 +380,26 @@
 <category>serving</category>
 </item>
 <item>
-<title>Rubric-as-a-Variable: A Large-Scale Controlled Study of Rubric Design Properties and LLM-Judge Reliability</title>
-<link>https://tldr.takara.ai/p/2612.22475</link>
-<guid>title:rubric as a variable a large scale controlled study of rubric design properties and llm judge reliability</guid>
-<pubDate>Mon, 14 Dec 2026 15:23:14 +0000</pubDate>
-<description>Rubric-based LLM judges now grade benchmarks and supply rewards for training. How the rubric is written is left uncontrolled, and its effect is hard to isolate because verdicts also change under a rerun or a paraphrase. We propose a controlled-rewrite design with a five-vote measurement framework. Five rewrite operators each violate one writing property of a well-formed criterion, humans judge every rewritten criterion, and a paraphrase control sets the zero point. Five human votes per item suffice to estimate the error that all judges share, which judges alone cannot identify and adding judges does not remove. On 4,875 items from 240 Chinese tasks, judged by nine LLM judges and five annotators, compounding, subjectivizing, and context-removal rewrites make a judge change 4.</description>
+<title>Values Are Not Single Labels: Distributional Value Profiling Across Groups and Contexts</title>
+<link>https://tldr.takara.ai/p/2612.26341</link>
+<guid>title:values are not single labels distributional value profiling across groups and contexts</guid>
+<pubDate>Wed, 16 Dec 2026 10:49:10 +0000</pubDate>
+<description>Human values are not single labels, but distributions: they vary across individuals, contexts, and their relationships with other values. Yet most alignment approaches still compress group-level values into scalar scores or single representative targets, obscuring within-group variation and context-dependent expression. We introduce Distributional Value Profiling, a framework for representing group-level value expression as distributions over expression modes, intensity, and inter-value relationships. Using large scale text corpora associated with cultural, political, and religious groups, we construct profiles that capture how values are expressed, how strongly they are emphasized, and how they relate to one another. We then model context-dependent shifts in these profiles using optimal transport, revealing structured redistributions of value expression across situations. To investigate how these profiles can support alignment, we use them as targets for prediction and activation-based steering.</description>
 <source url="https://papers.takara.ai/api/feed">huggingface</source>
-<category>daily</category>
-<category>huggingface</category>
-<category>llm</category>
-<category>ml</category>
-<category>paper</category>
-<category>papers</category>
-<category>rl</category>
-</item>
-<item>
-<title>Predict, Reconcile, Direct: Three Skills for Digital-Twin Enabled Agentic 6G Base Stations</title>
-<link>https://tldr.takara.ai/p/2612.22426</link>
-<guid>title:predict reconcile direct three skills for digital twin enabled agentic 6g base stations</guid>
-<pubDate>Mon, 14 Dec 2026 15:05:59 +0000</pubDate>
-<description>Mobile network standardization fixes technologies and use cases a decade before the market can respond. Millimeter wave and URLLC show the result, since both were standardized and built, but not adopted by the industries they targeted. Integrated Sensing and Communications, site-specific Digital Twins, and agentic AI now allow a different process, in which the standard fixes a compact base and everything above it stays adaptable. We show how. We model the Base Station as an agent that acts over a wireless-native Digital Twin of its site through three skills, written in plain text over standardized tools. PREDICT reads the twin, RECONCILE finds where it disagrees with reality, and DIRECT acts on it.</description>
-<source url="https://papers.takara.ai/api/feed">huggingface</source>
-<category>agents</category>
+<category>alignment</category>
 <category>daily</category>
 <category>huggingface</category>
 <category>ml</category>
 <category>paper</category>
 <category>papers</category>
-<category>rl</category>
+<category>serving</category>
 </item>
 <item>
-<title>CamTrace: Emergent Correspondence in Image-to-3D Generators Reveals the Camera Pose</title>
-<link>https://tldr.takara.ai/p/2612.22282</link>
-<guid>title:camtrace emergent correspondence in image to 3d generators reveals the camera pose</guid>
-<pubDate>Mon, 14 Dec 2026 13:52:05 +0000</pubDate>
-<description>Voxel-based image-to-3D generators such as TRELLIS produce complete objects in their own coordinate frames, leaving their placement in the input scene unresolved. We show that their cross-attention already encodes the camera pose needed for placement. This pose emerges from attention heads that learn to link generated 3D voxels to their projections in the input image, without explicit correspondence supervision. We introduce CamTrace, a training-free readout that recovers the camera from these emergent 2D-3D correspondences during generation. First, we rank attention heads by how consistently their links agree with a single camera projection. This search is performed once per generator, requires no pose labels, and about 20 images suffice.</description>
-<source url="https://papers.takara.ai/api/feed">huggingface</source>
-<category>daily</category>
-<category>huggingface</category>
-<category>ml</category>
-<category>paper</category>
-<category>papers</category>
-<category>rl</category>
-<category>vision</category>
-</item>
-<item>
-<title>Bayesian Variational Deep Learning with Stochastic Perturbations and Langevin Expectation Maximization for Unsupervised Image-Quality Enhancement</title>
-<link>https://tldr.takara.ai/p/2612.22266</link>
-<guid>title:bayesian variational deep learning with stochastic perturbations and langevin expectation maximization for unsupervised image quality enhancement</guid>
-<pubDate>Mon, 14 Dec 2026 13:42:07 +0000</pubDate>
-<description>Unsupervised learning of deep neural networks (DNNs) for image-quality enhancement can overcome real-world challenges related to the dearth of high-quality training images in many clinical applications. Typical DNNs for weakly-supervised/unsupervised image restoration make strong assumptions that are often infeasible or undesirable in clinical scenarios, e. g. , they (a) demand multiple acquired degraded instances per scene, (b) simulate degraded instances using simplistic degradation models, e. g. , assuming independent identically-distributed noise per pixel/voxel, (c) demand pre-training large diffusion models on large sets of high-quality images, or (d) ignore estimating uncertainty in their outputs.</description>
+<title>Rethinking Synthetic Data Hardness: Generative Models Favour Hard Samples</title>
+<link>https://tldr.takara.ai/p/2612.26309</link>
+<guid>title:rethinking synthetic data hardness generative models favour hard samples</guid>
+<pubDate>Wed, 16 Dec 2026 10:30:33 +0000</pubDate>
+<description>Prioritizing hard training samples improves classifier generalization on real data, which has motivated development of recent hardness-aware generative methods. These approaches operate under the premise that standard generative models predominantly synthesize easy samples. In this work, we test this assumption by tracking the hardness spectrum of synthetic data across the training trajectory of class-conditional diffusion models (EDM) and generative adversarial networks (StyleGAN2-ADA) on CIFAR-100 and Tiny ImageNet. Contrary to prevailing assumptions, we find that synthetic data remains consistently skewed toward higher hardness relative to real data throughout training. As generators converge and image fidelity (FID and IS) improves, the synthetic hardness distribution shifts toward easier samples, yet retains a residual bias toward higher difficulty even at convergence. Crucially, training classifiers on hardness-stratified synthetic subsets reveals that downstream utility decreases monotonically with sample hardness: classifiers trained on the easiest synthetic samples achieve nearly double the test accuracy of those trained on the hardest samples.</description>
 <source url="https://papers.takara.ai/api/feed">huggingface</source>
 <category>daily</category>
 <category>diffusion</category>
@@ -304,26 +410,11 @@
 <category>rl</category>
 </item>
 <item>
-<title>SWE-Quant: Benchmarking Coding Agents on Real-World Quantitative Finance Tasks</title>
-<link>https://tldr.takara.ai/p/2612.21946</link>
-<guid>title:swe quant benchmarking coding agents on real world quantitative finance tasks</guid>
-<pubDate>Mon, 14 Dec 2026 10:40:25 +0000</pubDate>
-<description>As autonomous coding agents achieve strong performance in general software engineering, they are increasingly adopted across quantitative research and trading systems. Unlike general software bugs that surface as explicit crashes, quantitative defects often fail silently: code executes and yields plausible outputs while violating mathematical, statistical, or economic assumptions, undermining research validity and capital safety. Yet existing repository-level benchmarks focus on general-purpose software infrastructure, leaving quantitative engineering reliability unmeasured. To fill this gap, we introduce SWE-Quant, a PR-grounded benchmark of 200 real-world 2026 tasks across 12 institutional quantitative repositories and 26,847 executable tests, evaluated offline under fail-closed grading with audited contracts. Across 19 models from 8 families, even the strongest frontier models resolve under 60% of tasks, with 72. 0% of failures arising from silent quantitative or regression violations versus 9.</description>
-<source url="https://papers.takara.ai/api/feed">huggingface</source>
-<category>agents</category>
-<category>daily</category>
-<category>huggingface</category>
-<category>ml</category>
-<category>paper</category>
-<category>papers</category>
-<category>rl</category>
-</item>
-<item>
-<title>WETAP: Width-Entropy-Aware Token Tree with Probability-Depth Pruning for LLM Speculative Decoding</title>
-<link>https://tldr.takara.ai/p/2612.21876</link>
-<guid>title:wetap width entropy aware token tree with probability depth pruning for llm speculative decoding</guid>
-<pubDate>Mon, 14 Dec 2026 10:02:52 +0000</pubDate>
-<description>Speculative decoding (SD) accelerates LLM inference by using a draft model to generate candidate tokens and a target model to verify them in parallel. Tree-based SD methods further expand candidate sequences into a token tree to increase accepted tokens per verification. We find that the desired expansion width varies with layer-wise uncertainty, adjacent-layer entropy exhibits strong persistence, and deeper tokens can retain acceptance potential even as cumulative draft probability decreases with depth. These findings are not jointly captured by the fixed-width construction and probability-only pruning commonly used in existing methods. Motivated by these findings, we propose WETAP, a training-free framework for adaptive tree construction and pruning. WETAP uses previous-layer entropy to determine the next-layer width and a probability-depth joint score to retain potentially acceptable deep tokens during pruning.</description>
+<title>EvoDP: Capacity- and Prefix-Aware Decode Rank Scheduling for Disaggregated LLM Serving</title>
+<link>https://tldr.takara.ai/p/2612.26085</link>
+<guid>title:evodp capacity and prefix aware decode rank scheduling for disaggregated llm serving</guid>
+<pubDate>Wed, 16 Dec 2026 07:52:29 +0000</pubDate>
+<description>In prefill/decode (P/D) disaggregated LLM serving, data-parallel attention (DPA) partitions a decode instance into multiple ranks, each managing an independent, finite key-value (KV) cache. Greedy prefix affinity can exhaust memory on popular ranks and trap requests in local allocation queues, while load-only balancing sacrifices cached prefixes and re-transfers KV state. We present EvoDP, an intra-instance decode rank scheduler that delivers capacity-safe admission, high prefix reuse, and balanced multi-rank execution. EvoDP gates admission at the controller against asynchronous worker capacity, scores bounded preferred ranks by locality and multi-resource workload, and coordinates cross-rank spill with targeted queue-head protection. We evaluate EvoDP on GLM-5. 3 across three prefill nodes and two decode nodes (40 H200 GPUs).</description>
 <source url="https://papers.takara.ai/api/feed">huggingface</source>
 <category>daily</category>
 <category>huggingface</category>
@@ -334,26 +425,11 @@
 <category>serving</category>
 </item>
 <item>
-<title>IterSim: Rethinking Training Simulation in the Agent Era</title>
-<link>https://tldr.takara.ai/p/2612.21875</link>
-<guid>title:itersim rethinking training simulation in the agent era</guid>
-<pubDate>Mon, 14 Dec 2026 10:00:52 +0000</pubDate>
-<description>In large-scale LLM training, every bit of GPU performance matters. Achieving high training performance increasingly requires labor-intensive optimizations at the kernel level. Coding agents are beginning to automate this process, but require frequent and inexpensive performance feedback. Training simulation can provide such feedback, yet existing simulators are designed primarily for configuration exploration rather than the continuous evaluation of evolving implementations. We present IterSim, a training simulator designed for agent-driven performance optimization. IterSim evaluates large-scale distributed training using a single physical GPU by emulating local kernel interactions, simulating remote GPU behavior, and adaptively reusing performance measurements across implementation changes.</description>
-<source url="https://papers.takara.ai/api/feed">huggingface</source>
-<category>agents</category>
-<category>daily</category>
-<category>huggingface</category>
-<category>llm</category>
-<category>ml</category>
-<category>paper</category>
-<category>papers</category>
-</item>
-<item>
-<title>Multi-Resolution Satellite Data Processing for Contextually Relevant Land Use-Land Cover Mapping</title>
-<link>https://tldr.takara.ai/p/2612.21756</link>
-<guid>title:multi resolution satellite data processing for contextually relevant land use land cover mapping</guid>
-<pubDate>Mon, 14 Dec 2026 08:31:10 +0000</pubDate>
-<description>Scrub-shrub areas and rain-fed farmlands form a major share of India's semi-arid and dryland landscapes but are difficult to distinguish reliably in global land-use products derived from satellite data, such as Google's Dynamic World, because these classes have highly similar spectral signatures. The absence of large, geographically distributed, high-quality training datasets prevents current state-of-the-art global land-cover models from accurately capturing the differences and restricts their usefulness for restoration planning, agroforestry, and ecological monitoring. To address this challenge, we present a scalable pipeline that automatically identifies a diverse sample of high-resolution (1. 19 m) RGB satellite map tiles from across India, applies computer-vision methods to these tiles to accurately delineate the two classes, and then uses the delineated areas to automatically create training datasets that can be used on medium-resolution (10 m) spectral satellite data to produce wall-to-wall maps. The sampling is done using a greedy information-theoretic algorithm that can be applied on a less accurate land-use product, to eventually build improved classifiers that can transform it into a more accurate end product. This strategy keeps monetary and compute costs low by acquiring and processing high-resolution imagery for only 3% of the geographic area.</description>
+<title>Not All Pairs Need All Correspondences: Correspondence-Adaptive Budgets with Calibrated Risk for Robust Point Cloud Registration</title>
+<link>https://tldr.takara.ai/p/2612.27150</link>
+<guid>title:not all pairs need all correspondences correspondence adaptive budgets with calibrated risk for robust point cloud registration</guid>
+<pubDate>Wed, 16 Dec 2026 18:34:59 +0000</pubDate>
+<description>Robust 3D point cloud registration spends much of its runtime building compatibility structures over large correspondence sets. When the correspondences are sorted by geometric consistency, many pairs can be registered from a short prefix, although the required number of correspondences varies from pair to pair. We propose Correspondence-Adaptive Budgets (CAB), a plug-and-play wrapper around existing estimators that chooses the budget for each pair. A lightweight gate sends hard pairs directly to the full budget, and for the remaining pairs the estimator runs on increasingly long prefixes until a controller decides to stop. We calibrate the controller separately for each difficulty group using Learn-then-Test. Assuming i.</description>
 <source url="https://papers.takara.ai/api/feed">huggingface</source>
 <category>daily</category>
 <category>huggingface</category>
@@ -361,58 +437,27 @@
 <category>paper</category>
 <category>papers</category>
 <category>rl</category>
-<category>vision</category>
 </item>
 <item>
-<title>HS-PDG: A Hierarchical Symbolic Flow Controller for Stage-Aware Persuasive Dialogue Generation</title>
-<link>https://tldr.takara.ai/p/2612.21604</link>
-<guid>title:hs pdg a hierarchical symbolic flow controller for stage aware persuasive dialogue generation</guid>
-<pubDate>Mon, 14 Dec 2026 06:48:10 +0000</pubDate>
-<description>Despite the growing fluency and adaptability of large language models, current persuasive dialogue systems often formulate persuasion as a single terminal objective: whether the persuadee is eventually convinced. This outcome-centric view overlooks the progressive nature of persuasion and lacks explicit hierarchical control over when to repair the current stage and when to advance the dialogue. As a result, systems may suffer from stage-timing errors and untargeted repairs in multi-turn interaction. To address this limitation, we propose HS-PDG, a stage-aware persuasive dialogue generation framework based on a Hierarchical Symbolic Flow Controller. HS-PDG recasts persuasive dialogue as a neuro-symbolic process-control problem by decomposing persuasion into three stages: Attention, Comprehension, and Acceptance. Within each stage, stage-specific symbolic flows diagnose stage conditions and guide targeted repair when needed, while a stage-level transition controller regulates cross-stage progression.</description>
+<title>Gauge Freedom as a Numerical Design Variable</title>
+<link>https://tldr.takara.ai/p/2612.26990</link>
+<guid>title:gauge freedom as a numerical design variable</guid>
+<pubDate>Wed, 16 Dec 2026 17:16:52 +0000</pubDate>
+<description>Many generative models produce samples by numerically transporting noise towards a target distribution. Two velocity fields can produce the same distribution at every instant yet give very different results after a few numerical steps. Can we exploit this freedom to improve sampling accuracy? For a contracting Gaussian in the plane, we find a rotation that raises the convergence order of the Runge-Kutta covariance approximation by one. A small correction that depends on the step size can make the covariance exact at every grid point. In a separate Gaussian flow-matching example, a perturbation along density contours chosen to minimise endpoint error reduces the squared Wasserstein distance by nearly five orders of magnitude after eight Euler steps, even though it increases the population regression loss.</description>
 <source url="https://papers.takara.ai/api/feed">huggingface</source>
 <category>daily</category>
 <category>huggingface</category>
-<category>llm</category>
 <category>ml</category>
 <category>paper</category>
 <category>papers</category>
 <category>rl</category>
 </item>
 <item>
-<title>SAEVoting: Auditable Feature-Level Cross-Lingual Safety Alignment via Sparse Autoencoders</title>
-<link>https://tldr.takara.ai/p/2612.21562</link>
-<guid>title:saevoting auditable feature level cross lingual safety alignment via sparse autoencoders</guid>
-<pubDate>Mon, 14 Dec 2026 06:16:18 +0000</pubDate>
-<description>Safety alignment of large language models remains inconsistent across languages: while attack success rates in English stay near zero, the same models can exceed 50% ASR in low-resource languages such as Swahili. Prior approaches mitigate this gap through output-level objectives or multilingual collinearity of hidden states, while recent work studies sparse weight editing and shared safety neurons. We introduce SAEVoting, which makes multilingual safety alignment auditable at the feature level. Built on Sparse Autoencoders (SAEs), SAEVoting decomposes hidden states into interpretable features and uses cross-lingual voting to select language-invariant safety-related ones, finally aligning target languages on these features to improve safety performance. Evaluated on Qwen2. 5-7B and LLaMA-3.</description>
-<source url="https://papers.takara.ai/api/feed">huggingface</source>
-<category>alignment</category>
-<category>daily</category>
-<category>huggingface</category>
-<category>llm</category>
-<category>ml</category>
-<category>paper</category>
-<category>papers</category>
-</item>
-<item>
-<title>FLEX-Edit: Constraint-Adaptive Molecular Editing with Mode-Aware Reward Optimization</title>
-<link>https://tldr.takara.ai/p/2612.22775</link>
-<guid>title:flex edit constraint adaptive molecular editing with mode aware reward optimization</guid>
-<pubDate>Mon, 14 Dec 2026 17:44:21 +0000</pubDate>
-<description>Molecular editing aims to achieve desired property changes while maintaining a task-appropriate relationship to the source molecule. In medicinal chemistry, this spans conservative analog design and broader scaffold exploration during hit-to-lead and lead optimization, where the appropriate degree of structural freedom can change as knowledge of the structure-activity relationship accumulates and design constraints evolve. Prior text-guided molecular editing benchmarks typically fix the structural regime as scaffold-preserving or property-first, rather than expose it as a request-level choice, and center evaluation on property hit ratio. Such settings do not capture workflows requiring hard scaffold preservation, a relaxable scaffold preference, or broader source-conditioned exploration. We study constraint-adaptive molecular editing, where each request specifies property objectives and a structural constraint mode. We introduce FLEX-Edit, a fine-tuned molecular language model that generates edited molecules conditioned on the source, objectives, and constraint mode.</description>
-<source url="https://papers.takara.ai/api/feed">huggingface</source>
-<category>daily</category>
-<category>huggingface</category>
-<category>llm</category>
-<category>ml</category>
-<category>paper</category>
-<category>papers</category>
-</item>
-<item>
-<title>Procedural VFX Generation with AI Agents</title>
-<link>https://tldr.takara.ai/p/2612.22765</link>
-<guid>title:procedural vfx generation with ai agents</guid>
-<pubDate>Mon, 14 Dec 2026 17:39:20 +0000</pubDate>
-<description>Professional visual effects (VFX) are authored as layered, procedural projects whose components, parameters, and timelines remain editable. Existing generative approaches instead synthesize flattened videos, limiting fine-grained control, reuse, and integration into authoring workflows. We introduce VFXGen, an agentic framework that generates editable 2D and 3D VFX directly as executable Adobe After Effects projects. VFXGen exposes projects through a structured JSON representation and decomposes generation into two stages: a Planner converts a text prompt and reference image into a compositional plan, and an Executor realizes the plan as operations and parameters that reconstruct a valid project. With the same base model, this structured-file interface reduces token consumption by about 90% and project complexity by 70 to 84% compared with GUI- or MCP-based interaction. Since high-quality artist-authored After Effects projects are scarce, we further introduce a hybrid training strategy that learns temporal and spatial structure from Unreal Engine assets, VFX composition from online tutorials, and executable operations and parameters from After Effects projects.</description>
+<title>Agensh 1.5: Advancing the Cost-Performance Pareto Frontier with Multi-Agent Intelligence</title>
+<link>https://tldr.takara.ai/p/2612.26966</link>
+<guid>title:agensh 1 5 advancing the cost performance pareto frontier with multi agent intelligence</guid>
+<pubDate>Wed, 16 Dec 2026 17:03:53 +0000</pubDate>
+<description>Releasing Agensh 1.5, our latest scalable, self-organized multi-agent harness. Our most exciting finding is that Agensh 1.5 pushes forward the cost-performance Pareto frontier at scale. This adds another perspective to the finding in Agensh 1.0: the number of agents is a new dimension of test-time scaling.</description>
 <source url="https://papers.takara.ai/api/feed">huggingface</source>
 <category>agents</category>
 <category>daily</category>
@@ -422,54 +467,11 @@
 <category>papers</category>
 </item>
 <item>
-<title>ShinySDF: Neural Surface Rendering for Anisotropic Reflectance</title>
-<link>https://tldr.takara.ai/p/2612.22592</link>
-<guid>title:shinysdf neural surface rendering for anisotropic reflectance</guid>
-<pubDate>Mon, 14 Dec 2026 16:14:11 +0000</pubDate>
-<description>Reconstructing objects with anisotropic reflective materials is challenging because their appearance depends jointly on surface geometry, local tangent-frame orientation, and spatially varying specular properties. Density-based neural rendering can reproduce view-dependent effects, but volumetric geometry often yields fuzzy surfaces and unstable normals, limiting accurate anisotropic reconstruction. We introduce an interpretable anisotropic reflectance representation compatible with both density-based and surface-based neural rendering, instantiated by ShinyNeRF and the proposed ShinySDF. The framework uses an Anisotropic Spherical Gaussian (ASG)-based directional encoding parameterized by tangent orientation, specular concentration, and anisotropy strength. A pretrained ASG2vMF module approximates each ASG lobe as a compact mixture of von Mises-Fisher distributions, enabling efficient directional encoding and direct control of highlight orientation, sharpness, and elongation. ShinySDF couples this shared appearance model to a coarse-to-fine signed distance function (SDF) representation.</description>
-<source url="https://papers.takara.ai/api/feed">huggingface</source>
-<category>daily</category>
-<category>huggingface</category>
-<category>ml</category>
-<category>paper</category>
-<category>papers</category>
-<category>rl</category>
-</item>
-<item>
-<title>Matryoshka Transcoders and Hierarchy Misalignment: When SAE Absorption Protection Does Not Transfer</title>
-<link>https://tldr.takara.ai/p/2612.21282</link>
-<guid>title:matryoshka transcoders and hierarchy misalignment when sae absorption protection does not transfer</guid>
-<pubDate>Mon, 14 Dec 2026 00:59:46 +0000</pubDate>
-<description>Sparse autoencoders (SAEs) decompose activations into sparse, interpretable features and have become a central tool for mechanistic interpretability. Transcoders extend this approach to computation by mapping MLP inputs to MLP outputs, making them attractive for circuit-level analysis. We ask whether a prominent SAE reliability fix, Matryoshka nested-prefix training, transfers to transcoders. In SAEs, Matryoshka training reduces feature absorption by encouraging broad features to appear in early dictionary prefixes. Training Gemma-2-2B MLP transcoders at width 16k under a matched recipe, we find that Matryoshka models form genuine prefix hierarchies but do not inherit this advantage. Flat BatchTopK reconstructs the MLP output better, learns cleaner first-letter features, and has slightly lower full absorption.</description>
-<source url="https://papers.takara.ai/api/feed">huggingface</source>
-<category>alignment</category>
-<category>daily</category>
-<category>huggingface</category>
-<category>ml</category>
-<category>paper</category>
-<category>papers</category>
-<category>rl</category>
-</item>
-<item>
-<title>Preference Alignment for Probabilistic Forecasts: The Decision Rule Matters More Than the Objective</title>
-<link>https://tldr.takara.ai/p/2612.22554</link>
-<guid>title:preference alignment for probabilistic forecasts the decision rule matters more than the objective</guid>
-<pubDate>Mon, 14 Dec 2026 15:52:47 +0000</pubDate>
-<description>Preference alignment and decision-focused training are increasingly used to make probabilistic forecasts serve downstream decisions. We ask when this can help, and whether the alignment objective matters. In a controlled study on five public benchmarks, with every choice made on validation and a shared training budget, the answer depends on how the forecast is consumed. A consumer that reads the forecast at the cost-optimal quantile is served best by a calibrated quantile regressor. A consumer that always reads the median pays up to 51% of its cost, a price we show is a Bregman divergence of the quantile function and can be computed before deployment. Three simple producer-side fixes recover essentially all of it: training the consumed label at the critical ratio, a one-parameter blend, or adaptive conformal recalibration, the only one that is robust to drift.</description>
-<source url="https://papers.takara.ai/api/feed">huggingface</source>
-<category>alignment</category>
-<category>daily</category>
-<category>huggingface</category>
-<category>ml</category>
-<category>paper</category>
-<category>papers</category>
-</item>
-<item>
-<title>Cross-Lingual Equity in LLM Phonological Competence: G2P and IPA Comprehension</title>
-<link>https://tldr.takara.ai/p/2612.22457</link>
-<guid>title:cross lingual equity in llm phonological competence g2p and ipa comprehension</guid>
-<pubDate>Mon, 14 Dec 2026 15:16:30 +0000</pubDate>
-<description>How equitably do large language models (LLMs) produce and interpret phonological representations across languages? We evaluate nine LLMs on grapheme-to-phoneme conversion (G2P) in 108 languages. In 60 of these languages, six models also answer matched reading comprehension questions. Each item appears in standard orthography and in a version with the passage, question, and answer options transcribed in the International Phonetic Alphabet (IPA). The seven core models rank languages almost identically by phoneme error rate (Kendall's $W = 0. 910$), with substantially higher error rates in low-resource languages.</description>
+<title>Climbing the Ladder: Quantile-based Curricula for the Distributional Approximation of LLMs under Rare Constraints</title>
+<link>https://tldr.takara.ai/p/2612.26885</link>
+<guid>title:climbing the ladder quantile based curricula for the distributional approximation of llms under rare constraints</guid>
+<pubDate>Wed, 16 Dec 2026 16:20:31 +0000</pubDate>
+<description>Constraining a language model's outputs while preserving its original distribution can be cast as approximating an energy-based target model, a problem for which Distributional Policy Gradient (DPG) provides a principled solution: it fine-tunes the model on its own samples, reweighted via importance ratios relative to the target. DPG, however, only learns from policy samples that satisfy the constraint: when the constraint is rarely met, training receives almost no signal and policy updates are scarce, preventing the learned policy from approaching the target distribution. We propose to address this issue through a curriculum strategy. Instead of seeking to approximate the target distribution directly, we use a sequence of intermediate, easier targets interpolating between the base model and the final target, each approximated by DPG initialized with the policy learned at the previous stage. Given a verifier that scores constraint satisfaction on a continuous scale, we derive these intermediate targets adaptively from the current policy's own samples through upper quantiles, in two variants: progressively stricter thresholds on the score (DPG-Step-Threshold), and exponential tilts of the base model with increasing score moments (DPG-Step-Moment). On lexical constraints with base satisfaction rates down to $10^{-6}$, and on personalization constraints defined by a classifier, both variants avoid the collapse and the seed variance of vanilla DPG, and stay closer to the target distribution than a prompting-based approach.</description>
 <source url="https://papers.takara.ai/api/feed">huggingface</source>
 <category>daily</category>
 <category>huggingface</category>
