@@ -4,34 +4,47 @@
 <title>AI Papers</title>
 <link>https://example.com/ai-trend-feed</link>
 <description>Top daily AI papers</description>
-<lastBuildDate>Wed, 23 Dec 2026 15:42:05 +0000</lastBuildDate>
+<lastBuildDate>Thu, 24 Dec 2026 15:38:11 +0000</lastBuildDate>
 <item>
-<title>DexWLA: Scaling Embodied Foundation Models for Agentic Dexterous Manipulation</title>
-<link>https://tldr.takara.ai/p/2612.35449</link>
-<guid>title:dexwla scaling embodied foundation models for agentic dexterous manipulation</guid>
-<pubDate>Mon, 21 Dec 2026 18:44:21 +0000</pubDate>
-<description>Agentic robotics extends the capabilities of vision-language models (VLMs) from the digital realm to the physical world. However, directly relying on VLMs for physical execution often incurs high computational overhead and leads to open-loop control, which is particularly problematic in dexterous manipulation. We advocate for a two-level architecture for agentic dexterous manipulation, with a general-purpose VLM for semantic reasoning and an embodied foundation model for reactive physical control, and instantiate the latter as a Dexterous World-Language-Action (DexWLA) model. We design DexWLA around three core capabilities: (i) multi-granularity instruction following with diverse linguistic and visual prompts, (ii) heterogeneous data integration, from egocentric videos to teleoperated tactile recordings, and (iii) omni-world modeling with privileged information about physical dynamics across modalities. We also develop an agentic harness to connect DexWLA with the VLM through multimodal prompts and a critic, for real-time human-robot interaction and closed-loop recovery. As we scale egocentric video pre-training to 32k hours, DexWLA shows a more favorable scaling law on dexterous hand tasks than on parallel-jaw gripper tasks, with success rate gains 2.</description>
+<title>FARM: Cost-Effective Compiler Bug Detection via Agentic Reasoning and CPU Co-Allocation</title>
+<link>https://tldr.takara.ai/p/2612.37731</link>
+<guid>title:farm cost effective compiler bug detection via agentic reasoning and cpu co allocation</guid>
+<pubDate>Tue, 22 Dec 2026 18:56:53 +0000</pubDate>
+<description>LLM coding agents excel at compiler wrong-code testing, where a deterministic C program free of undefined behavior prints different outputs at -O0 and -O3. Yet scaling these agents exposes a sharp throughput paradox: naive CPU offloading cuts token cost substantially and raises candidate volume 3. 6x, yet finds fewer distinct valid bugs than standalone Claude Code because validity collapses from 68% to 22%. We show that this paradox arises because expensive LLMs write new generators dynamically while CPU execution remains an essential physical check whose feedback is sparse, delayed, and noisy with undefined behavior. We formulate this two-level orchestration problem and present FARM, a decoupled compiler-testing framework combining soft-doubling Thompson Sampling, validity-gated scheduling, event-triggered builder callbacks, and four-level lazy online deduplication. Across 28 paired dual-rater GCC runs, decoupled short-context execution consistently cuts per-run LLM cost by 42%-47% compared to standalone Claude Code.</description>
 <source url="https://papers.takara.ai/api/feed">huggingface</source>
 <category>agents</category>
 <category>daily</category>
 <category>huggingface</category>
 <category>llm</category>
 <category>ml</category>
-<category>multimodal</category>
 <category>paper</category>
 <category>papers</category>
 <category>reasoning</category>
 <category>rl</category>
-<category>robotics</category>
-<category>vision</category>
-<category>world-models</category>
 </item>
 <item>
-<title>Do World Models Help Vision Language Models Anticipate Driving Risks</title>
-<link>https://tldr.takara.ai/p/2612.34715</link>
-<guid>title:do world models help vision language models anticipate driving risks</guid>
-<pubDate>Mon, 21 Dec 2026 12:57:26 +0000</pubDate>
-<description>Anticipating hazards gives autonomous vehicles time to respond and requires both semantic scene understanding and prediction of how interactions may evolve. Vision-language models (VLMs) offer semantic reasoning, while world models (WMs) learn to predict future observations or representations. We investigate whether combining these capabilities improves driving safety assessment and which predictive representations are most useful. Our study covers a broad range of WMs, including generative, like Cosmos Predict and Vista, and representation-predictive models, such as VJEPA-2. In our experiments, where we predict whether a safety critical scenario will occur or not using only pre-event observations on the Nexar dashcam dataset, we show that predictive features contributed by WMs improve safety assessment across all evaluated WM-VLM pairings. This benefit also transfers beyond the training dataset to unseen datasets.</description>
+<title>Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents</title>
+<link>https://tldr.takara.ai/p/2612.37536</link>
+<guid>title:learning what to remember dedicated memory writers for long term ai agents</guid>
+<pubDate>Tue, 22 Dec 2026 17:26:59 +0000</pubDate>
+<description>Long-term memory systems depend on memory writers to extract and organize important information from interaction history, yet a general-purpose LLM guided by prompts alone struggles to simultaneously control information completeness, structural consistency, and output cost. We present MemoraX-Text-Writer-1. 0 (MemoraX W1), a family of dedicated memory-writing models built on Qwen3. 5-9B, together with the EvalFramework end-to-end evaluation framework and the MemoraX-MemBench private benchmark. Our models use a unified five-field protocol to produce structured, traceable memories. A content-driven multi-route data pipeline provides supervision for two-stage training.</description>
+<source url="https://papers.takara.ai/api/feed">huggingface</source>
+<category>agents</category>
+<category>daily</category>
+<category>huggingface</category>
+<category>llm</category>
+<category>ml</category>
+<category>paper</category>
+<category>papers</category>
+<category>rl</category>
+<category>vision</category>
+</item>
+<item>
+<title>Does Reinforcement-Learned Reasoning Make LLM Rerankers Generalise? A Reproducibility Study of Rank-R1</title>
+<link>https://tldr.takara.ai/p/2612.36112</link>
+<guid>title:does reinforcement learned reasoning make llm rerankers generalise a reproducibility study of rank r1</guid>
+<pubDate>Tue, 22 Dec 2026 01:48:42 +0000</pubDate>
+<description>Rank-R1 trains Setwise LLM rerankers with Group Relative Policy Optimization (GRPO) so that they reason before selecting the most relevant document. Its authors report that GRPO training matches supervised fine-tuning (SFT) in-domain with a fraction of the training data, and that it generalises better to reasoning-intensive retrieval, with a 14B model surpassing a GPT-4-based listwise reranker on BRIGHT. We replicate these experiments with the released code and checkpoints on a single 24 GB consumer GPU, examine sources of variation that the original study does not report (document order inside comparisons, code revisions, inference-server defaults, first-stage settings), and test whether the conclusions carry over to two benchmarks released after the original work: TEMPO (temporal reasoning) and RECOR (conversational reasoning). The GRPO-SFT comparisons behind both claims reproduce: in-domain, the released checkpoints are within . 03 nDCG@10 of each other, and on BRIGHT the 14B GRPO model improves on SFT by . 040 (reported: .</description>
 <source url="https://papers.takara.ai/api/feed">huggingface</source>
 <category>daily</category>
 <category>huggingface</category>
@@ -41,33 +54,15 @@
 <category>papers</category>
 <category>reasoning</category>
 <category>rl</category>
-<category>vision</category>
-<category>world-models</category>
-</item>
-<item>
-<title>Where Medical Responses First Go Wrong: Logic-Threaded Semantic Tree for Hallucination Detection and Correction</title>
-<link>https://tldr.takara.ai/p/2612.34602</link>
-<guid>title:where medical responses first go wrong logic threaded semantic tree for hallucination detection and correction</guid>
-<pubDate>Mon, 21 Dec 2026 11:51:33 +0000</pubDate>
-<description>Hallucinations in clinical large vision-language model responses arise when claims are unsupported by medical images, patient context, or medical knowledge, and may further cascade toxically when subsequent claims depend on earlier erroneous statements. However, existing methods largely verify clinical claims independently, overlooking both inter-claim dependencies and the multimodal contextual evidence needed to assess each claim. To address these limitations, we propose MedFH, a unified framework for First-Hallucination-aware detection and correction. Specifically, MedFH explicitly models claim dependencies through logic threads over a unified semantic tree, which serves as a structural backbone for query and response sentences and claims. Building on this representation, MedFH subsequently verifies each claim against two complementary sources of evidence: grounding evidence obtained from external tools and predecessor evidence selected through logic threads. Based on the verification results, MedFH locates the first hallucinated claim and uses its direct logical successors as cascade proposals to guide revision from its source sentence onward.</description>
-<source url="https://papers.takara.ai/api/feed">huggingface</source>
-<category>daily</category>
-<category>huggingface</category>
-<category>llm</category>
-<category>ml</category>
-<category>multimodal</category>
-<category>paper</category>
-<category>papers</category>
-<category>reasoning</category>
-<category>rl</category>
+<category>serving</category>
 <category>vision</category>
 </item>
 <item>
-<title>ForceDuplex: Full-Duplex Force-Aware Robot Agents that Listen, Feel and Revise While Acting</title>
-<link>https://arxiv.org/abs/2612.36391</link>
-<guid>arxiv:2612.36391</guid>
-<pubDate>Wed, 23 Dec 2026 05:00:00 +0000</pubDate>
-<description>arXiv:2612. 36391v1 Announce Type: cross Abstract: Many robot agents process new instructions only after the current action or inference step ends. We introduce ForceDuplex, a full-duplex robot-use agent that integrates language, vision and force feedback while moving and in contact. A semantic-physical contract lets a vision-language model (VLM) steer a fast local controller through versioned, time-limited and revocable commands. In-generation interleaving allows new instructions and contact evidence to enter the same VLM context during decoding. The agent revises its goal through scoped updates that can refer to an object's force history.</description>
+<title>DexWLA: Scaling Embodied Foundation Models for Agentic Dexterous Manipulation</title>
+<link>https://arxiv.org/abs/2612.35449</link>
+<guid>arxiv:2612.35449</guid>
+<pubDate>Thu, 24 Dec 2026 05:00:00 +0000</pubDate>
+<description>arXiv:2612. 35449v2 Announce Type: replace-cross Abstract: Agentic robotics extends the capabilities of vision-language models (VLMs) from the digital realm to the physical world. However, directly relying on VLMs for physical execution often incurs high computational overhead and leads to open-loop control, which is particularly problematic in dexterous manipulation. We advocate for a two-level architecture for agentic dexterous manipulation, with a general-purpose VLM for semantic reasoning and an embodied foundation model for reactive physical control, and instantiate the latter as a Dexterous World-Language-Action (DexWLA) model. We design DexWLA around three core capabilities: (i) multi-granularity instruction following with diverse linguistic and visual prompts, (ii) heterogeneous data integration, from egocentric videos to teleoperated tactile recordings, and (iii) omni-world modeling with privileged information about physical dynamics across modalities. We also develop an agentic harness to connect DexWLA with the VLM through multimodal prompts and a critic, for real-time human-robot interaction and closed-loop recovery.</description>
 <source url="https://rss.arxiv.org/rss/cs.AI">arxiv</source>
 <category>agents</category>
 <category>ai</category>
@@ -75,39 +70,24 @@
 <category>cs.ai</category>
 <category>cs.ro</category>
 <category>llm</category>
+<category>multimodal</category>
 <category>paper</category>
 <category>papers</category>
+<category>reasoning</category>
 <category>research</category>
 <category>rl</category>
 <category>robotics</category>
-<category>serving</category>
 <category>vision</category>
+<category>world-models</category>
 </item>
 <item>
-<title>SOLM: Self-Organizing Lattice Memory for LLM Agents</title>
-<link>https://tldr.takara.ai/p/2612.34169</link>
-<guid>title:solm self organizing lattice memory for llm agents</guid>
-<pubDate>Mon, 21 Dec 2026 07:02:18 +0000</pubDate>
-<description>Long-term memory for LLM agents requires imposing structure on an ever-growing history, but several recent memory architectures pay for that structure with per-message LLM calls: A-Mem generates a structured note and re-evaluates neighboring memories on every insertion, MemTree re-aggregates content across multiple ancestor nodes per insertion, and Zep extracts entities and relations and deduplicates edges via multiple LLM calls per episode. This construction cost scales with memory volume, tying throughput directly to model inference capacity. SOLM's structure-building (bottom-up placement, quantization-error-driven splitting, cross-branch weak links) needs zero LLM calls, computed from embeddings alone. Its only LLM usage is one fixed call per query for generation and one cheap small-model call per message for importance scoring; this is the only cost that scales with volume, far lighter than A-Mem, MemTree, or Zep's per-insertion costs. Weak links address what we call aggregation dilution: a cluster's centroid can fail to resemble a query even when a member buried inside it would match well, causing that branch to be wrongly discarded. (A non-generative reranking step narrows and reorders an already-retrieved pool at query time and is not counted here.</description>
+<title>InsightLeak: Shared Reasoning Traces Reveal Private Tasks in Multi-Agent Federation</title>
+<link>https://tldr.takara.ai/p/2612.36803</link>
+<guid>title:insightleak shared reasoning traces reveal private tasks in multi agent federation</guid>
+<pubDate>Tue, 22 Dec 2026 11:15:53 +0000</pubDate>
+<description>Sharing reasoning traces lets large language model (LLM) agents transfer experience, but can reveal the private tasks behind them. We present InsightLeak, a study of insight leakage in Federation over Text (FoT), where a server distills agents' traces into a shared library. Experiments across six agent models and three domains show that low verbatim overlap can coexist with substantial source exposure. On Qwen3-32B, BM25 retrieval links 46. 7% of uploads to their source among 280 candidate tasks despite only 0. 32% corpus 4-gram overlap.</description>
 <source url="https://papers.takara.ai/api/feed">huggingface</source>
 <category>agents</category>
-<category>daily</category>
-<category>efficiency</category>
-<category>huggingface</category>
-<category>llm</category>
-<category>ml</category>
-<category>paper</category>
-<category>papers</category>
-<category>rl</category>
-<category>serving</category>
-</item>
-<item>
-<title>ImmuneCoT: Learning Reasoning Immunity via Privileged On-Policy Self-Distillation</title>
-<link>https://tldr.takara.ai/p/2612.34353</link>
-<guid>title:immunecot learning reasoning immunity via privileged on policy self distillation</guid>
-<pubDate>Mon, 21 Dec 2026 09:12:10 +0000</pubDate>
-<description>Chain-of-thought (CoT) reasoning helps large language models (LLMs) solve complex problems, yet unsafe intermediate steps can steer subsequent reasoning toward harmful assistance. We introduce ImmuneCoT, an immune-inspired on-policy self-distillation (OPSD) framework that trains recovery through controlled exposure to corrupted reasoning prefixes. A frozen teacher initialized from the same base model provides two complementary supervision signals: Recognition conditions on the infected prefix to elicit drift-aware correction, whereas Response bypasses that prefix and anchors behavior to the original request. A Base-adjusted product of experts fuses these signals into token-level targets for the student's on-policy continuations, enabling recovery without privileged triggers at inference. Auxiliary benign examples provide self-tolerance training to limit indiscriminate refusal. We evaluate Qwen3-1.</description>
-<source url="https://papers.takara.ai/api/feed">huggingface</source>
 <category>daily</category>
 <category>huggingface</category>
 <category>llm</category>
@@ -115,296 +95,47 @@
 <category>paper</category>
 <category>papers</category>
 <category>reasoning</category>
-<category>serving</category>
-<category>vision</category>
-</item>
-<item>
-<title>Propose-and-Refine: Multi-Turn LLM Routing for Long-Horizon Tasks with Virtual-Rollout MCTS</title>
-<link>https://tldr.takara.ai/p/2612.34174</link>
-<guid>title:propose and refine multi turn llm routing for long horizon tasks with virtual rollout mcts</guid>
-<pubDate>Mon, 21 Dec 2026 07:05:53 +0000</pubDate>
-<description>Large language models (LLMs) are increasingly deployed for long-horizon tasks, where inference costs accumulate over multiple turns and different turns may require different model capabilities. Unlike episode-level routing, multi-turn routing selects a model at each interaction step to better balance performance and cost under user preferences. However, learning effective multi-turn routers remains challenging because the long-term value of a routing action depends on future routing plans, and high-quality supervision is difficult to obtain under a limited real-environment rollout budget. We propose ProRe, a propose-and-refine multi-turn routing framework. At each state, a generative proposer samples routing plans composed of variable-duration macro-actions, and a plan-conditioned refiner ranks them by predicted terminal performance and cumulative cost under a user-specified preference, thereby incorporating future information into the current decision. To train ProRe efficiently, we introduce OnVir, an online data-collection strategy that replaces real-environment rollouts in Monte Carlo tree search (MCTS) with ProRe-generated virtual rollouts, discovering higher-quality routing trajectories under a fixed sampling budget.</description>
-<source url="https://papers.takara.ai/api/feed">huggingface</source>
-<category>daily</category>
-<category>huggingface</category>
-<category>llm</category>
-<category>ml</category>
-<category>paper</category>
-<category>papers</category>
-<category>rl</category>
-<category>serving</category>
-<category>vision</category>
-</item>
-<item>
-<title>Judging the Thinking Pattern Enables Self-Distillation on Hard Reasoning Tasks</title>
-<link>https://tldr.takara.ai/p/2612.35406</link>
-<guid>title:judging the thinking pattern enables self distillation on hard reasoning tasks</guid>
-<pubDate>Mon, 21 Dec 2026 18:22:07 +0000</pubDate>
-<description>Self-distillation has emerged as a strong alternative to reinforcement learning with verifiable rewards (RLVR). A self-teacher with privileged information (e. g. , a reference solution) provides dense token-level supervision on hard problems where RLVR rarely receives positive reward. In practice, however, on-policy self-distillation (on-policy SD) often fails on long chain-of-thought tasks such as mathematical reasoning. Privileged information induces a distribution gap -- the teacher reasons very differently than the student, causing the student's reasoning to collapse.</description>
-<source url="https://papers.takara.ai/api/feed">huggingface</source>
-<category>daily</category>
-<category>huggingface</category>
-<category>ml</category>
-<category>paper</category>
-<category>papers</category>
-<category>reasoning</category>
-<category>rl</category>
-<category>vision</category>
-</item>
-<item>
-<title>Embodied Agents of Chaos: Characterizing Interaction Vulnerabilities in Foundation-Model-Driven Robots through Situated Red Teaming</title>
-<link>https://tldr.takara.ai/p/2612.35217</link>
-<guid>title:embodied agents of chaos characterizing interaction vulnerabilities in foundation model driven robots through situated red teaming</guid>
-<pubDate>Mon, 21 Dec 2026 16:59:23 +0000</pubDate>
-<description>Multimodal foundation models enable open-ended human-robot interaction, yet their sensitivity to conversational, perceptual, and environmental cues can expose interaction vulnerabilities with physical consequences. We investigate these vulnerabilities through situated red teaming, an auditing methodology where human adversaries iteratively probe deployed robots during live tasks. In a two-week deployment, eight teams conducted 78 annotated adversarial trials across three embodiments: a desktop robot, a wheeled assistant, and a mobile manipulator. Testers elicited constraint violations in 70. 5% (55/78) of trials, spanning task integrity, authorization, information handling, safety, and spatial boundaries. Robots frequently remained conversationally fluent and responsive while violating constraints, showing that apparent functionality does not guarantee appropriate behavior.</description>
-<source url="https://papers.takara.ai/api/feed">huggingface</source>
-<category>agents</category>
-<category>daily</category>
-<category>huggingface</category>
-<category>ml</category>
-<category>multimodal</category>
-<category>paper</category>
-<category>papers</category>
-<category>robotics</category>
-</item>
-<item>
-<title>PAP-ACE: Intra-Round Early Stopping for Token-Efficient Reasoning in Search Agents</title>
-<link>https://tldr.takara.ai/p/2612.35059</link>
-<guid>title:pap ace intra round early stopping for token efficient reasoning in search agents</guid>
-<pubDate>Mon, 21 Dec 2026 15:47:04 +0000</pubDate>
-<description>Reasoning models can spend very different numbers of tokens planning tool calls on the same tasks. A stopping rule that saves tokens on a model prone to overthinking may interrupt useful reasoning on a more concise model. We introduce PAP-ACE (Periodic Action Probing with Agreement and Cross-Entropy), a training-free rule that probes the complete next action at regular token intervals within each round. When consecutive proposals agree, PAP-ACE uses mean token-level cross-entropy to assess the model's current certainty and the stability of its preference. We use the same interval and threshold on Qwen3. 5-9B and gpt-oss-20b across six question answering benchmarks.</description>
-<source url="https://papers.takara.ai/api/feed">huggingface</source>
-<category>agents</category>
-<category>daily</category>
-<category>huggingface</category>
-<category>ml</category>
-<category>paper</category>
-<category>papers</category>
-<category>reasoning</category>
 <category>rl</category>
 </item>
 <item>
-<title>RealArt: Bridging Generation and Reconstruction for Articulated 3D Objects</title>
-<link>https://tldr.takara.ai/p/2612.34728</link>
-<guid>title:realart bridging generation and reconstruction for articulated 3d objects</guid>
-<pubDate>Mon, 21 Dec 2026 13:05:45 +0000</pubDate>
-<description>Reconstructing real-world articulated 3D objects is essential for robotics simulation, virtual reality, and embodied agents. Recent works generate articulated objects from single or multiple images with either 3D generative models or coding agents. However, faithful reconstruction requires recovering the observed object with its correct 3D extent together with its functional parts, and neither approach achieves both. To bridge this gap between generation and reconstruction, we introduce RealArt, a model that takes an image, a partial point cloud from the same view, and a target kinematic condition (part names, connectivity, and optional point prompts). It applies a generative 3D prior to the observed point cloud, completing the unobserved parts while respecting the 3D observation, and generates an articulated 3D mesh that matches both the observed 3D extent and the specified kinematic parts. The kinematic condition also lets users control which internal parts are generated.</description>
-<source url="https://papers.takara.ai/api/feed">huggingface</source>
-<category>agents</category>
-<category>daily</category>
-<category>huggingface</category>
-<category>ml</category>
-<category>paper</category>
-<category>papers</category>
-<category>rl</category>
-<category>robotics</category>
-</item>
-<item>
-<title>Real-Time Adaptive Tour Recommendation with Agentic AI</title>
-<link>https://tldr.takara.ai/p/2612.34647</link>
-<guid>title:real time adaptive tour recommendation with agentic ai</guid>
-<pubDate>Mon, 21 Dec 2026 12:22:22 +0000</pubDate>
-<description>Tour-recommendation systems, including the recent wave of LLM-based travel planners, typically stop at plan generation: given a user request, they produce a single itinerary and stop. Once the trip starts, however, tourists are left to handle disruptions such as rain, growing queues, transit breakdowns, or user fatigue. We present AdaptTour, an agentic system that continues replanning after departure; its contribution is the overall control architecture. Mid-trip signals (weather, queue length, transit disruption, user fatigue, and free-text feedback) are fused into a single context snapshot, typed triggers pass through a debounced registry, and a replanner locks the executed prefix and re-optimises the tail, re-enforcing every constraint at each pass: money budget, accessibility, per-member vetoes and boosts, and carbon preference. The LLM is used only to score candidates, with a deterministic fallback for omitted candidates, and to generate the rationale presented to the traveller; selection, sequencing, routing, and constraint checking remain deterministic. Weather is live, while crowd, transit, and fatigue are simulated for the demonstration and explicitly labelled as such in the interface.</description>
-<source url="https://papers.takara.ai/api/feed">huggingface</source>
-<category>agents</category>
-<category>daily</category>
-<category>huggingface</category>
-<category>llm</category>
-<category>ml</category>
-<category>paper</category>
-<category>papers</category>
-<category>serving</category>
-</item>
-<item>
-<title>Distilling World Understanding from Video Generators for Robot Control</title>
-<link>https://tldr.takara.ai/p/2612.34092</link>
-<guid>title:distilling world understanding from video generators for robot control</guid>
-<pubDate>Mon, 21 Dec 2026 06:07:58 +0000</pubDate>
-<description>Video generation models have shown promising results in robot control through future scene generation supported by their implicit understanding of the physical world. However, generating realistic textures does not guarantee an accurate representation of physical properties such as depth and motion, which are important for robot control. To leverage Knowledge for Robot control from the implicit Understanding in video Generators, we propose KRUG, a two-stage framework based on generation as understanding. To activate this implicit world understanding, we apply multimodal instruction tuning to a pretrained video generator using a small amount of multimodal data, yielding a single World Understanding Expert that generates depth, surface normals, segmentation masks, or optical flow conditioned on modality-specific instructions. The challenge is to transfer this understanding to a student policy that uses RGB as its only visual input. We introduce World-to-Action Distillation (W2AD), which uses the expert as a frozen teacher and aligns features retrieved from the teacher and student using the same action queries to guide action prediction.</description>
-<source url="https://papers.takara.ai/api/feed">huggingface</source>
-<category>daily</category>
-<category>huggingface</category>
-<category>ml</category>
-<category>multimodal</category>
-<category>paper</category>
-<category>papers</category>
-<category>rl</category>
-<category>robotics</category>
-</item>
-<item>
-<title>Do LLMs and Coding Agents Know What to Ignore? An Empirical Study of Restricted and Outdated Information</title>
-<link>https://tldr.takara.ai/p/2612.34047</link>
-<guid>title:do llms and coding agents know what to ignore an empirical study of restricted and outdated information</guid>
-<pubDate>Mon, 21 Dec 2026 05:18:33 +0000</pubDate>
-<description>Large Language Models (LLMs) and coding agents increasingly operate in software engineering environments containing contextual artifacts such as test suites, execution traces, and intermediate outputs. While these artifacts can assist task completion, they may also be irrelevant, outdated, or explicitly restricted. This creates a tension between exploiting available information and following alignment constraints. We investigate this tension through two complementary studies. First, we examine how LLMs behave when exposed to test cases, embedded in the prompt, that they are instructed not to use. Second, we study coding agents operating in environments with outdated test artifacts and analyze whether they access and rely on them despite explicit warnings.</description>
-<source url="https://papers.takara.ai/api/feed">huggingface</source>
-<category>agents</category>
-<category>alignment</category>
-<category>daily</category>
-<category>huggingface</category>
-<category>llm</category>
-<category>ml</category>
-<category>paper</category>
-<category>papers</category>
-</item>
-<item>
-<title>T-MEM: Version-Aware Evidence Retrieval for Long-Term LLM Agent Memory</title>
-<link>https://tldr.takara.ai/p/2612.34037</link>
-<guid>title:t mem version aware evidence retrieval for long term llm agent memory</guid>
-<pubDate>Mon, 21 Dec 2026 05:08:48 +0000</pubDate>
-<description>Long-term LLM agents must reconstruct a user's current state from interaction histories containing information that evolves over time. Although recent memory systems improve memory organization and temporal maintenance, their retrieval mechanisms often continue to prioritize semantic relevance. Consequently, retrieved records may be topically relevant yet have been superseded by later updates. To address these limitations, we propose T-MEM, a version-aware framework that preserves both factual evidence and its evolution. T-MEM formulates long-term memory retrieval as constructing a reliable evidence context for inferring the user's current state. During memory construction, it canonicalizes extracted facts, organizes them into semantic slots and fact families, and maintains version chains that indicate whether a newly observed fact confirms an earlier one, remains valid alongside it, or supersedes it.</description>
-<source url="https://papers.takara.ai/api/feed">huggingface</source>
-<category>agents</category>
-<category>daily</category>
-<category>huggingface</category>
-<category>llm</category>
-<category>ml</category>
-<category>paper</category>
-<category>papers</category>
-<category>rl</category>
-</item>
-<item>
-<title>One Object, Many Forms: Equivariant Object Representations in Vision Foundation Models via Post-Training</title>
-<link>https://tldr.takara.ai/p/2612.35491</link>
-<guid>title:one object many forms equivariant object representations in vision foundation models via post training</guid>
-<pubDate>Mon, 21 Dec 2026 18:54:12 +0000</pubDate>
-<description>Vision foundation models trained via self-supervised learning learn powerful semantic representations, yet their robustness to spatial and contextual changes in objects remains poorly understood. In this work, we study foundation model equivariance under object identity-preserving transformations (IP transformations) - operations that alter an object's 3D position, orientation, background, or scene composition. To systematically evaluate this, we introduce ObjectIP-Bench, a diverse benchmark of paired images capturing controlled IP transformations. Evaluating state-of-the-art DINO and V-JEPA models reveals that existing features drift significantly under moderate-to-large transformations, such as pose changes and scene clutter. To bridge this gap, we propose a fine-tuning approach with dual, complementary objectives: a local feature-matching loss to enforce dense correspondence consistency and a global consistency loss to ensure that pooled object representations remain invariant under transformations. Despite being trained on synthetic data, our fine-tuned models exhibit strong object equivariance and yield substantial gains across downstream tasks benchmarked on real datasets, including video object tracking, correspondence estimation, and personalized representation learning.</description>
-<source url="https://papers.takara.ai/api/feed">huggingface</source>
-<category>daily</category>
-<category>huggingface</category>
-<category>ml</category>
-<category>paper</category>
-<category>papers</category>
-<category>rl</category>
-<category>vision</category>
-</item>
-<item>
-<title>NutriMind: Personalized Dietary Analysis via Multimodal LLMs Grounded by Quantitative Nutrition Estimates</title>
-<link>https://tldr.takara.ai/p/2612.35468</link>
-<guid>title:nutrimind personalized dietary analysis via multimodal llms grounded by quantitative nutrition estimates</guid>
-<pubDate>Mon, 21 Dec 2026 18:48:11 +0000</pubDate>
-<description>Personalized dietary analysis requires accurate nutrition estimation together with consideration of individual needs and goals. Recent advances in multimodal language models have shown promise in supporting this task, but they still struggle to estimate food portions accurately when high precision is required. This limitation can lead to inaccurate nutrient estimates and leave the resulting reports without a reliable quantitative basis. To address these limitations, we propose NutriMind as a structured and evidence-driven framework that generates personalized dietary analysis grounded by quantitative nutrition estimates and user profile information. First, we propose a Visual Nutrition Estimator (VNE) based on food appearance and estimated depth. It incorporates a Channel-Decoupled Hybrid Fusion (CDHF) module to progressively fuse appearance and geometric cues for more accurate nutrition estimation.</description>
-<source url="https://papers.takara.ai/api/feed">huggingface</source>
-<category>daily</category>
-<category>huggingface</category>
-<category>llm</category>
-<category>ml</category>
-<category>multimodal</category>
-<category>paper</category>
-<category>papers</category>
-</item>
-<item>
-<title>The Depth Tax: How Looped Language Models Spend Recurrence Across Languages</title>
-<link>https://tldr.takara.ai/p/2612.35043</link>
-<guid>title:the depth tax how looped language models spend recurrence across languages</guid>
-<pubDate>Mon, 21 Dec 2026 15:38:50 +0000</pubDate>
-<description>Looped language models reuse one block of layers a variable number of times, so the depth each token receives can be raised at test time or cut short by an exit rule. However, these exit rules were designed and evaluated in English, and whether the depth they grant is shared fairly across languages has not been examined. To address this, we measure how Ouro-1. 4B, Ouro-2. 6B, Huginn-0125 and a recurrence-retrofitted Llama spend their loops in 29 languages across six resource classes, reading every loop through each model's own output head on parallel FLORES+, Belebele and MultiBLiMP data. On Ouro and Huginn, the loops remove 20-33% of English sentence loss but 31-71% for the other resource classes, shrinking Ouro-2.</description>
-<source url="https://papers.takara.ai/api/feed">huggingface</source>
-<category>daily</category>
-<category>huggingface</category>
-<category>llm</category>
-<category>ml</category>
-<category>paper</category>
-<category>papers</category>
-<category>rl</category>
-</item>
-<item>
-<title>Could a large language model have reached the podium of the International Timetabling Competition 2021? Short answer: almost</title>
-<link>https://tldr.takara.ai/p/2612.33763</link>
-<guid>title:could a large language model have reached the podium of the international timetabling competition 2021 short answer almost</guid>
-<pubDate>Mon, 21 Dec 2026 00:06:36 +0000</pubDate>
-<description>We investigate whether a large language model (LLM), working as a coding agent with limited human supervision, can design a competitive solver for the sports timetabling problem of the International Timetabling Competition 2021 (ITC2021), a hard combinatorial optimization problem. In our main experiment, an agent designed and implemented a solver under the same conditions as the competition participants. Evaluated on the 45 ITC2021 instances, it would rank fourth with the budget chosen by the agent, and third or second with the longer runs decided by us. We repeated the experiment with a second agent that had access to the literature that followed the competition and to additional training instances, but this did not result in a better solver. Both solvers recombine known methods, without producing novel ideas, yet the study shows that a non-expert could reach the podium of a competition using an LLM to design and implement a solver. We found three new all-time best known solutions on the ITC2021 dataset.</description>
-<source url="https://papers.takara.ai/api/feed">huggingface</source>
-<category>agents</category>
-<category>daily</category>
-<category>huggingface</category>
-<category>llm</category>
-<category>ml</category>
-<category>paper</category>
-<category>papers</category>
-<category>vision</category>
-</item>
-<item>
-<title>HALBench: Evaluating Agents on a French Live Scholarly API</title>
-<link>https://tldr.takara.ai/p/2612.34938</link>
-<guid>title:halbench evaluating agents on a french live scholarly api</guid>
-<pubDate>Mon, 21 Dec 2026 14:49:02 +0000</pubDate>
-<description>Questions about research papers, such as how many conference papers a laboratory published in a period, need complete paper lists and exact numbers rather than a few relevant examples. We introduce HALBench, a benchmark of 263 French questions that agents answer by querying the live public API of HAL, France's national open archive. The questions ask for paper lists, count comparisons, and ratios; nine have no matching papers. For each question, a reference program queries HAL to collect the expected papers and compute the answer. Because HAL records keep changing, these programs can be rerun to update the answers, and their templates generate new questions. On the 254 questions with matching papers, five agents answer 50.</description>
-<source url="https://papers.takara.ai/api/feed">huggingface</source>
-<category>agents</category>
-<category>daily</category>
-<category>huggingface</category>
-<category>ml</category>
-<category>paper</category>
-<category>papers</category>
-<category>rl</category>
-</item>
-<item>
-<title>Beyond Code Generation: Evaluating LLM Agents' Software Engineering Capabilities via Board Game Digitization</title>
-<link>https://tldr.takara.ai/p/2612.34655</link>
-<guid>title:beyond code generation evaluating llm agents software engineering capabilities via board game digitization</guid>
-<pubDate>Mon, 21 Dec 2026 12:25:13 +0000</pubDate>
-<description>Evaluating whether LLM coding agents can build complete, stateful software systems from dense written specifications remains a critical challenge in software engineering. Existing coding benchmarks primarily focus on short-program synthesis or repository repair, leaving open how faithfully agents implement interdependent rules that only interact over long execution histories. Systematically testing such interactions is also difficult because untargeted execution rarely reaches deep, rule-specific states. To address these challenges, our key idea is to use board game digitization with a non-visual interface to isolate executable rule logic and verify implementations via deterministic differential replay over rule-targeted histories. To this end, we introduce BG-100, a benchmark requiring coding agents to turn the written rules of 100 board games into non-visual Python engines, alongside BG-DIVER, a rule-directed test generator that uses an LLM to guide gameplay toward specific rule preconditions and construct replayable test vectors. By replaying identical action sequences on submitted and verified reference engines, this framework enables reproducible, fine-grained verification of multi-turn rule interactions, quantified by Rule Fidelity, while reaching deep game states that untargeted exploration fails to cover.</description>
-<source url="https://papers.takara.ai/api/feed">huggingface</source>
-<category>agents</category>
-<category>daily</category>
-<category>huggingface</category>
-<category>llm</category>
-<category>ml</category>
-<category>paper</category>
-<category>papers</category>
-</item>
-<item>
-<title>Detecting Contextual Hallucinations by Pooling and Probing Attention-Head Outputs</title>
-<link>https://tldr.takara.ai/p/2612.34434</link>
-<guid>title:detecting contextual hallucinations by pooling and probing attention head outputs</guid>
-<pubDate>Mon, 21 Dec 2026 10:00:16 +0000</pubDate>
-<description>Retrieval-augmented language models can produce claims that are unsupported by their supplied context, motivating methods for detecting contextual hallucinations. Prior work has shown that truthfulness and hallucination can be predicted from internal model representations, suggesting that these failures leave detectable signatures within the model. Building on linear probing methods for truthfulness, we pool each attention head's current-value contributions across generated positions into a response-level representation and train a linear probe to learn a hallucination-discriminating axis. Across multiple RAG hallucination benchmarks and model families, HeadAxis consistently matches or exceeds strong white-box hallucination detectors. Analysis shows that the axes capture a hallucination signal that generalizes across datasets and can be decomposed across response tokens without additional supervision, while ablations show that the representation is robust across alternative design choices.</description>
-<source url="https://papers.takara.ai/api/feed">huggingface</source>
-<category>daily</category>
-<category>huggingface</category>
-<category>llm</category>
-<category>ml</category>
-<category>paper</category>
-<category>papers</category>
-<category>vision</category>
-</item>
-<item>
-<title>Sparse Hotspot Readouts for Early Seed Triage in Text-to-Video Diffusion</title>
-<link>https://tldr.takara.ai/p/2612.34419</link>
-<guid>title:sparse hotspot readouts for early seed triage in text to video diffusion</guid>
-<pubDate>Mon, 21 Dec 2026 09:52:36 +0000</pubDate>
-<description>Text-to-video (T2V) diffusion models exhibit large seed-dependent quality variation, and the standard best-of- workflow draws many seeds per prompt only to discard most of them after full generation. We ask whether the model's own early cross-attention already reveals which candidate seeds are worth continuing. Our key finding is that early cross-attention contains a sparse, localized signal: a small number of \emph{(analysis level, branch, step, layer)} hotspots in the first denoising steps expose attention entropy and dispersion patterns that correlate with final seed quality. We turn this observation into a lightweight seed-selection method. Given a pool of seeds for the same prompt, we run only an early two-step probe, extract scalar statistics from the four discovered hotspots, and use a ridge readout to decide which seeds should continue to full generation. On Wan2.</description>
-<source url="https://papers.takara.ai/api/feed">huggingface</source>
-<category>daily</category>
-<category>diffusion</category>
-<category>huggingface</category>
-<category>ml</category>
-<category>paper</category>
-<category>papers</category>
-<category>rl</category>
-</item>
-<item>
-<title>FeatureCam: Function-Preserving Safety Feature Camouflage Against Adaptive Neuron Pruning in Mixture-of-Experts LLMs</title>
-<link>https://tldr.takara.ai/p/2612.34079</link>
-<guid>title:featurecam function preserving safety feature camouflage against adaptive neuron pruning in mixture of experts llms</guid>
-<pubDate>Mon, 21 Dec 2026 05:52:35 +0000</pubDate>
-<description>Open-weight Mixture-of-Experts (MoE) models can concentrate safety behavior in a small set of neurons within a few experts. GateBreaker-style attacks exploit this concentration: they localize safety neurons by their coordinates in the released weights and prune them, sharply increasing the rate at which the model complies with harmful requests while leaving its general capability intact. Existing safeguards leave the enabling assumption untouched, since alignment training stores refusal behavior in the very coordinates the attacker prunes and external guardrails are often stripped from released weights. Our starting point is an observation about representation: a neuron index is not intrinsic to the expert function, but a coordinate label in one particular post-activation basis, and for a gated expert this basis can be changed without changing what the expert computes. We present FeatureCam, to our knowledge the first training-free, function-preserving defense against coordinate-level localization and pruning of MoE safety neurons. FeatureCam reads the attacker's own localization signal and applies a safety-guided orthogonal change of basis after the expert activation, folding the inverse into the down projection, so that the released expert reproduces the original output in exact arithmetic while the coordinates a post-activation localizer would score as safety-bearing are dispersed across the released representation.</description>
+<title>Alignment-Keyed Replay: Retrieving by Execution Phase to Specialize Vision-Language-Action Models</title>
+<link>https://tldr.takara.ai/p/2612.36454</link>
+<guid>title:alignment keyed replay retrieving by execution phase to specialize vision language action models</guid>
+<pubDate>Tue, 22 Dec 2026 07:32:17 +0000</pubDate>
+<description>When a robot specializes a pretrained policy by replaying past experience, the replayed samples should match what the robot is doing, not merely what it sees. A recent experience-replay method for vision-language-action (VLA) models retrieves stored samples by cosine similarity between frozen visual embeddings, so frames from different stages of a manipulation that look alike, such as approaching an object and retreating from it, can retrieve each other. We propose phase-aware replay, which changes only the key that ranks replay candidates. To separate the stage of execution from appearance, a causal temporal encoder maps a short window of past visual embeddings to a temporal key, and we train this encoder with an existing self-supervised video-alignment objective on successful trajectories. Retrieval then ranks stored samples by a weighted sum of visual and temporal-key similarity, and the policy, adaptation objective, replay capacity, and inference procedure stay unchanged. We adapt OpenVLA to 10 held-out LIBERO-Long and LIBERO-Spatial tasks under appearance and layout shifts and compare phase-aware replay with seven baselines, including matched cosine retrieval and keys built from elapsed time or pooled frame history, and two reference conditions.</description>
 <source url="https://papers.takara.ai/api/feed">huggingface</source>
 <category>alignment</category>
 <category>daily</category>
 <category>huggingface</category>
+<category>ml</category>
+<category>paper</category>
+<category>papers</category>
+<category>robotics</category>
+<category>serving</category>
+<category>vision</category>
+</item>
+<item>
+<title>Evolutionary-Potential-Aware Iterative Preference Learning for LLM-Based Automatic Heuristic Design</title>
+<link>https://tldr.takara.ai/p/2612.37335</link>
+<guid>title:evolutionary potential aware iterative preference learning for llm based automatic heuristic design</guid>
+<pubDate>Tue, 22 Dec 2026 15:48:24 +0000</pubDate>
+<description>Automatic Heuristic Design (AHD) uses large language models (LLMs) to construct heuristics for complex optimization problems. Existing LLM adaptation methods largely learn from the immediate performance of generated heuristics, overlooking the longer-term evolutionary potential revealed by their descendants. Search trees naturally preserve parent--descendant relationships and the outcomes of subsequent exploration, providing preference supervision. We propose an evolutionary-potential-aware iterative preference learning framework for LLM-based AHD that converts this information into search-feedback signals. After each MCTS expansion, newly observed descendants update the Evolutionary Potential Score (EPS) of their ancestors; pairwise order reversals in local rankings then yield search-feedback preference pairs. These pairs encode future search value and complement adjacent on-policy preferences for the immediate quality of newly generated candidates.</description>
+<source url="https://papers.takara.ai/api/feed">huggingface</source>
+<category>daily</category>
+<category>huggingface</category>
 <category>llm</category>
 <category>ml</category>
 <category>paper</category>
 <category>papers</category>
+<category>rl</category>
+<category>vision</category>
 </item>
 <item>
-<title>Causal inference for ship speed-fuel elasticity: Engine rpm as an instrumental variable and counterfactual audit of fuel models</title>
-<link>https://tldr.takara.ai/p/2612.34063</link>
-<guid>title:causal inference for ship speed fuel elasticity engine rpm as an instrumental variable and counterfactual audit of fuel models</guid>
-<pubDate>Mon, 21 Dec 2026 05:32:44 +0000</pubDate>
-<description>Maritime decarbonization policy and voyage speed optimization depend on a causal quantity, namely how much fuel a deliberate slowdown saves. Yet direct regressions on operational logs yield elasticities far below the cubic law, while machine learning (ML) fuel models are routinely deployed in speed optimizers based on predictive accuracy alone. Both failures share one physical root cause. Recorded sailing speed mixes deliberate crew orders with unobserved sea and hull resistance and speed measurement errors. To separate causal intervention from observational association, we develop a causal inference framework combining a physical causal graph, main-engine rpm as an instrumental variable (IV), and discrete open-sea speed-change events across 4. 46 million 10-minute sensor records from 21 fixed-pitch-propeller vessels.</description>
+<title>When World Models Stall: Execution-Conditioned Planning in Latent Space</title>
+<link>https://tldr.takara.ai/p/2612.37206</link>
+<guid>title:when world models stall execution conditioned planning in latent space</guid>
+<pubDate>Tue, 22 Dec 2026 14:46:22 +0000</pubDate>
+<description>Latent world models can plan directly from image goals, yet their objective remains Markovian and memoryless: it measures only the predicted distance to the goal and keeps no record of what the controller has already tried. When model mismatch, non-convex latent geometry, or multi-branch scale asymmetries prevent a plan from making progress, replanning from nearly the same state minimizes the same cost and reproduces the failed actions, trapping the active controller in a closed-loop limit cycle we call a stall. We propose Execution-Conditioned Planning (ECP), a framework that turns an episode's own execution history into a corrective planning signal. ECP detects stalls by comparing recent latent movement with remaining goal distance. It remembers stalled states to discourage revisits without penalizing the goal, and temporarily increases the weight of unfinished proprioceptive goal components. Inspired by DART and ACT, we pair noisy, interaction-biased training data with sustained planning corrections at inference.</description>
 <source url="https://papers.takara.ai/api/feed">huggingface</source>
 <category>daily</category>
 <category>huggingface</category>
@@ -413,28 +144,112 @@
 <category>papers</category>
 <category>rl</category>
 <category>serving</category>
+<category>world-models</category>
 </item>
 <item>
-<title>Driving-LRM: 4D Large Reconstruction Model for Driving Scenes</title>
-<link>https://tldr.takara.ai/p/2612.35513</link>
-<guid>title:driving lrm 4d large reconstruction model for driving scenes</guid>
-<pubDate>Mon, 21 Dec 2026 18:59:01 +0000</pubDate>
-<description>High-fidelity driving simulation is essential for advancing autonomous driving systems in perception, planning, and policy learning. As simulation becomes a scalable alternative to real-world data collection, photorealistic and spatio-temporally consistent rendering is critical for bridging the sim-to-real gap. However, achieving such realism is challenging due to complex motion dynamics, diverse scene appearances, and sparse sensor observations in real-world driving data. To address these, we propose Driving-LRM, a 4D large reconstruction model for driving scenes built around a Spatio-Temporal BEV decoder that lifts multi-view tokens into per-timestep voxel volumes and refines patch-centric queries with multi-scale temporal and frame-level spatial cross-attention. By leveraging feed-forward reconstruction, Driving-LRM converts real-world video sequences into reliable and temporally coherent 3D representations, providing a strong foundation for high-fidelity driving simulation and autonomous driving development. Project website: https://driving-lrm.</description>
+<title>Generate Multiple Actions, Execute One: Experience-Guided Action Selection for LLM Agent Reinforcement Learning</title>
+<link>https://tldr.takara.ai/p/2612.36829</link>
+<guid>title:generate multiple actions execute one experience guided action selection for llm agent reinforcement learning</guid>
+<pubDate>Tue, 22 Dec 2026 11:30:26 +0000</pubDate>
+<description>Group-in-Group Policy Optimization (GiGPO) improves credit assignment in reinforcement learning for LLM agents by comparing the returns of actions already executed at the same state. Comparing more candidate actions could improve action selection and provide additional learning signals. However, directly obtaining terminal feedback for each candidate requires completing a separate downstream trajectory, which involves many additional environment interactions. To avoid this cost, we introduce Experience-Guided Action Selection (EGAS), a method that uses an experience pool of historical state-action outcomes to guide both action selection and policy learning. At the state, EGAS uses the experience pool to estimate whether an alternative action could be more likely to lead to task success than the initially generated action. When this is the case, EGAS generates additional candidates from the current policy and selects the action with the highest estimated probability of success among the initial action and candidates with sufficient historical support.</description>
 <source url="https://papers.takara.ai/api/feed">huggingface</source>
+<category>agents</category>
 <category>daily</category>
 <category>huggingface</category>
+<category>llm</category>
 <category>ml</category>
 <category>paper</category>
 <category>papers</category>
 <category>rl</category>
 </item>
 <item>
-<title>Improving MiniCPM5-1B Reasoning with Dual-Track Distillation, Tiny Giant, and Mosaic Decode</title>
-<link>https://tldr.takara.ai/p/2612.33985</link>
-<guid>title:improving minicpm5 1b reasoning with dual track distillation tiny giant and mosaic decode</guid>
-<pubDate>Mon, 21 Dec 2026 04:22:44 +0000</pubDate>
-<description>We study three ways to improve reasoning with MiniCPM5-1B. First, we train two low-rank adapters on student-generated reasoning prefixes. One teacher learns from offline Claude traces, while the other reads HanReason traces in context. Combining the two updates raises single-pass accuracy from 24. 32% to 30. 44% on 588 Chinese MMLU-ProX-Lite questions and reduces mean thinking length from 959 to 713 tokens.</description>
+<title>CoverKG: Coverage and Compactness Dual Rewards for Knowledge Graph Extraction</title>
+<link>https://tldr.takara.ai/p/2612.36662</link>
+<guid>title:coverkg coverage and compactness dual rewards for knowledge graph extraction</guid>
+<pubDate>Tue, 22 Dec 2026 09:48:12 +0000</pubDate>
+<description>Knowledge-graph-based retrieval-augmented generation relies on an LLM extractor to build a graph index, the quality of which directly governs retrieval effectiveness and storage efficiency. Yet existing methods supervise the extractor only through downstream QA accuracy. This sparse, end-to-end signal cannot diagnose whether failures arise from insufficient semantic coverage or from redundant extractions that introduce noise into retrieval. We introduce CoverKG, a framework that characterizes index quality through two complementary objectives, namely coverage and compactness, and converts this characterization into a construction-time training signal that can be computed for every source chunk and used to optimize the extractor with reinforcement learning. Coverage aligns the source sentences with the extracted graph elements to pinpoint missing semantics at the sentence level. Compactness evaluates each element's marginal contribution relative to the other elements in the same extraction, directly penalizing redundancy.</description>
 <source url="https://papers.takara.ai/api/feed">huggingface</source>
+<category>daily</category>
+<category>huggingface</category>
+<category>llm</category>
+<category>ml</category>
+<category>paper</category>
+<category>papers</category>
+<category>rl</category>
+<category>vision</category>
+</item>
+<item>
+<title>CueDuet: Distilling What to Say and How to Speak for Paralinguistic-Aware Spoken Dialogue</title>
+<link>https://tldr.takara.ai/p/2612.36528</link>
+<guid>title:cueduet distilling what to say and how to speak for paralinguistic aware spoken dialogue</guid>
+<pubDate>Tue, 22 Dec 2026 08:21:57 +0000</pubDate>
+<description>Speech language models have made substantial progress in spoken interaction, yet adapting response content and vocal delivery to paralinguistic cues remains challenging. Teacher-guided adaptation can transfer cue-informed dialogue behavior, but its supervision mixes general response capabilities with the local adjustments needed for paralinguistic cues. Moreover, appropriate wording alone does not ensure that the generated speech conveys a suitable vocal style. We propose CueDuet, a dual-stream on-policy distillation framework that addresses these complementary needs through teacher supervision on student-generated responses. For the text stream, a single teacher evaluates the same response prefix from cue-aware and cue-agnostic perspectives; divergence between its predictions determines where to emphasize supervision for paralinguistic adaptation. For the speech stream, a speech teacher adapted on expressive text--speech pairs conditions on the student's reply, guiding speech generation toward faithful content and an appropriate style.</description>
+<source url="https://papers.takara.ai/api/feed">huggingface</source>
+<category>daily</category>
+<category>huggingface</category>
+<category>llm</category>
+<category>ml</category>
+<category>paper</category>
+<category>papers</category>
+<category>rl</category>
+<category>vision</category>
+</item>
+<item>
+<title>Benchmarking Multi-Teacher On-Policy Distillation for Practical Capability Consolidation</title>
+<link>https://tldr.takara.ai/p/2612.36522</link>
+<guid>title:benchmarking multi teacher on policy distillation for practical capability consolidation</guid>
+<pubDate>Tue, 22 Dec 2026 08:17:31 +0000</pubDate>
+<description>On-policy distillation (OPD) has attracted wide attention in large language model post-training, particularly in industry, where multi-teacher on-policy distillation (MOPD) consolidates domain-specialized teachers into one student. However, academic research lags behind industrial practice. Most OPD studies consider only single-teacher settings, and even the few MOPD studies use differing teachers, data mixtures, and protocols. Costly specialist-teacher training and multi-domain rollouts further motivate a shared basis for comparison. To bridge this gap, we benchmark 10 representative methods across six domains and three model sizes, covering standard OPD baselines, single-teacher OPD methods applied to MOPD, and dedicated MOPD methods. Our study spans 14 benchmarks and 450 checkpoint evaluations, totaling 12,915.</description>
+<source url="https://papers.takara.ai/api/feed">huggingface</source>
+<category>agents</category>
+<category>daily</category>
+<category>huggingface</category>
+<category>llm</category>
+<category>ml</category>
+<category>paper</category>
+<category>papers</category>
+<category>rl</category>
+</item>
+<item>
+<title>Material-Informed Agentic Framework for Unified STEM Image Restoration</title>
+<link>https://tldr.takara.ai/p/2612.36403</link>
+<guid>title:material informed agentic framework for unified stem image restoration</guid>
+<pubDate>Tue, 22 Dec 2026 06:49:29 +0000</pubDate>
+<description>Atomic-resolution scanning transmission electron microscopy (STEM) images often suffer from coupled degradations, including electron counting fluctuations, detector anomalies, and scan distortions. STEM image restoration requires suppressing these degradations while preserving atomic-column positions and intensities. Although specialized restoration models can address different degradation types, their effects may overlap, and each restoration step changes the image state, making fixed tool execution sequences difficult to adapt to complex mixed-degradation conditions. To address this challenge, we propose STEM-AIR, an adaptive STEM image restoration framework that dynamically coordinates specialized tools through domain-specific degradation perception and execution feedback. Specifically, we construct a paired benchmark dataset covering seven degradation types and four practical mixed-degradation scenarios to train a library of scenario-specific restoration tools. We adapt a vision-language quality assessment model to assess restoration needs in STEM images through domain-specific instruction fine-tuning and incorporate no-reference metrics for complementary feedback.</description>
+<source url="https://papers.takara.ai/api/feed">huggingface</source>
+<category>agents</category>
+<category>daily</category>
+<category>huggingface</category>
+<category>ml</category>
+<category>paper</category>
+<category>papers</category>
+<category>rl</category>
+<category>vision</category>
+</item>
+<item>
+<title>Code as Memory: Succinct World Modeling for Long-Horizon Video Generation</title>
+<link>https://tldr.takara.ai/p/2612.36366</link>
+<guid>title:code as memory succinct world modeling for long horizon video generation</guid>
+<pubDate>Tue, 22 Dec 2026 06:18:20 +0000</pubDate>
+<description>Existing video generation models remain constrained in maintaining long-horizon consistency, frequently forgetting previously observed scene structure and appearance across extended trajectories and viewpoints. Inspired by recent advances in coding agents, we introduce Code as Memory, a training-free framework that represents persistent scene state via compact scene code as an Implicit World Memory. The framework operates in two distinct stages: Online generation incrementally constructs and updates the memory during exploration, while Offline rendering holds the constructed memory fixed to synthesize high-quality videos along arbitrary target trajectories. Specifically, Online generation executes an iterative four-step pipeline: (1) Store observed scene structure in compact code; (2) Read and execute the code along a camera trajectory to render a structural proxy video; (3) Generate realistic frames and previously unobserved content using a frozen pretrained video model conditioned on the proxy; and (4) Write newly discovered scene structure back into the memory via a coding agent. Offline rendering then reuses the completed memory with the same proxy-rendering and frozen video synthesis steps without additional construction overhead. Across our 1,361-frame long-horizon revisit evaluation, Code as Memory reduces primary native scene-representation size by 2--4 orders of magnitude ($6.</description>
+<source url="https://papers.takara.ai/api/feed">huggingface</source>
+<category>agents</category>
+<category>daily</category>
+<category>huggingface</category>
+<category>ml</category>
+<category>paper</category>
+<category>papers</category>
+<category>rl</category>
+<category>world-models</category>
+</item>
+<item>
+<title>Three Domains, One Direction: Reasoning-Calibration Steering Transfers Across Domains</title>
+<link>https://tldr.takara.ai/p/2612.36266</link>
+<guid>title:three domains one direction reasoning calibration steering transfers across domains</guid>
+<pubDate>Tue, 22 Dec 2026 04:39:07 +0000</pubDate>
+<description>Activation steering modifies model behavior at inference time using directions extracted from internal representations. For reasoning calibration, vectors extracted from one domain can transfer to others, but the geometric basis of this transfer, its dependence on the model, and the benefits of pooling extraction data across domains remain insufficiently characterized. We study these questions using Steerable Reasoning Calibration (SEAL). We compare vectors extracted independently from mathematics, code, and logic with a vector extracted from pooled activations and a combined vector formed by averaging normalized domain directions. We evaluate all five vectors on MATH-500, APPS, and LogiQA2 using DeepSeek-R1-Distill-Qwen-1. 5B and 7B.</description>
+<source url="https://papers.takara.ai/api/feed">huggingface</source>
+<category>alignment</category>
 <category>daily</category>
 <category>huggingface</category>
 <category>ml</category>
@@ -444,25 +259,87 @@
 <category>serving</category>
 </item>
 <item>
-<title>Simultaneous Estimation and Uncertainty Quantification for Physics-Constrained Machine Learning using Variational Inference</title>
-<link>https://tldr.takara.ai/p/2612.35431</link>
-<guid>title:simultaneous estimation and uncertainty quantification for physics constrained machine learning using variational inference</guid>
-<pubDate>Mon, 21 Dec 2026 18:33:52 +0000</pubDate>
-<description>Physics-constrained machine learning (PCML) models embed physical knowledge into machine learning models to improve data efficiency, generalizability, and consistency. Quantifying the uncertainty of these models is critical for control, experimental design, and process design, but is challenging because such models embed neural networks (NNs) within complex physical structures. We propose a variational inference (VI) framework for PCML models (VI-PCML) that simultaneously estimates parameters and quantifies their uncertainty through a single optimization problem (a stochastic programming problem) that enforces the physics exactly for different parameter realizations. We also present a second-order method that solves a sequence of sample average approximations of the VI problem using a trust-region algorithm. We demonstrate the framework on a microkinetic model for CO oxidation, a continuous stirred-tank reactor, a membrane filtration process, and a vapor-liquid equilibrium model; here, the NNs learn unknown kinetic, fouling, and thermodynamic relations. We show that the second-order method converges in all case studies and requires about 27 times less computing time than the first-order Adam method on the same sample sets.</description>
+<title>Close encounters: decentralized multi-agent policy learning for contact-rich embodied interaction</title>
+<link>https://tldr.takara.ai/p/2612.37736</link>
+<guid>title:close encounters decentralized multi agent policy learning for contact rich embodied interaction</guid>
+<pubDate>Tue, 22 Dec 2026 18:58:03 +0000</pubDate>
+<description>Contact-rich interaction is central to physical assistance and close cooperation, yet poses a challenging coordination problem: agents must make intentional contact, avoid interpenetration, and continually adapt to one another while using only partial, egocentric observations. We formulate this problem as a decentralized multi-agent control task involving two virtual human agents. Each agent has access to partial egocentric observations and fine-grained contact goals specified by body-surface marker pairs. Collaboration emerges through online multi-agent reinforcement learning (MARL) of a single policy that serves both agents across all tasks. We learn this coordination without captured two-person interaction data by introducing a shared latent action space for planning and control. Both agents operate in this space, which is learned from single-human motion data.</description>
+<source url="https://papers.takara.ai/api/feed">huggingface</source>
+<category>agents</category>
+<category>daily</category>
+<category>huggingface</category>
+<category>ml</category>
+<category>paper</category>
+<category>papers</category>
+<category>rl</category>
+</item>
+<item>
+<title>CompSteer: Controllable Video Compositing via Spatiotemporal Interaction Maps</title>
+<link>https://tldr.takara.ai/p/2612.37723</link>
+<guid>title:compsteer controllable video compositing via spatiotemporal interaction maps</guid>
+<pubDate>Tue, 22 Dec 2026 18:55:27 +0000</pubDate>
+<description>Video compositing aims to seamlessly integrate foreground (FG) and background (BG) footage captured under different conditions. Achieving realistic composites requires modeling bidirectional FG-BG photometric interactions: the BG lighting determines how different parts of the FG appear, while the FG induces effects such as shadows and reflections on the BG. Existing methods often focus on one direction or implicitly rely on generative priors, without explicitly modeling or controlling these interactions. We propose CompSteer, a unified framework for temporally coherent video compositing that learns and controls these interactions through a shared representation, the spatiotemporal interaction map (SIM). This continuous-valued map characterizes where and how much a rough composite should change, spanning both the FG and its effect regions. SIM serves two complementary roles: (i) it provides auxiliary supervision to guide interaction learning while preserving unrelated content, and (ii) enables fine-grained editing by allowing users to locally adjust interaction strengths after generation.</description>
 <source url="https://papers.takara.ai/api/feed">huggingface</source>
 <category>daily</category>
 <category>huggingface</category>
 <category>ml</category>
 <category>paper</category>
 <category>papers</category>
-<category>serving</category>
+<category>rl</category>
+<category>vision</category>
 </item>
 <item>
-<title>Grounding Radiology Reports through Test-Time Latent Adaptation</title>
-<link>https://tldr.takara.ai/p/2612.33887</link>
-<guid>title:grounding radiology reports through test time latent adaptation</guid>
-<pubDate>Mon, 21 Dec 2026 02:54:03 +0000</pubDate>
-<description>Generating factual radiology reports requires aligning clinical statements with image evidence. A common approach allocates additional test-time computation to sampling and reranking reports from a frozen vision-language model. We identify a coverage-quality gap in this approach: larger candidate pools recover more correct findings, yet these gains do not reliably translate into more factual selected reports. This observation motivates using evidence to guide the candidate-generating distribution itself. We introduce Evidence-grounded Latent Adaptation (ELA), a test-time framework that optimizes a small, study-specific latent state within a frozen model. Feedback from frozen visual evidence models guides the update by penalizing unsupported assertions and omitted findings.</description>
+<title>FlowReasoning: Motion-to-Language Framework for Micro-Expression Recognition with LLMs</title>
+<link>https://tldr.takara.ai/p/2612.36221</link>
+<guid>title:flowreasoning motion to language framework for micro expression recognition with llms</guid>
+<pubDate>Tue, 22 Dec 2026 03:43:50 +0000</pubDate>
+<description>Micro-expression recognition (MER) requires resolving subtle facial dynamics that are difficult for general-purpose multimodal large language models (MLLMs) to infer directly from onset-apex images, while existing large-model-based methods typically require domain-specific training or adaptation. In this paper, we propose FlowReasoning, a motion-to-language framework for MER with frozen large language models (LLMs). FlowReasoning estimates and compensates for dominant global displacement, encodes onset-apex optical flow as structured region-level motion evidence, and incorporates Facial Action Coding System (FACS)-guided reasoning for emotion prediction and motion-referenced explanations. Under the MEGC2019 Composite Database Evaluation protocol, FlowReasoning achieves 80. 13% UF1 and 79. 96% UAR on the composite 3DB benchmark.</description>
+<source url="https://papers.takara.ai/api/feed">huggingface</source>
+<category>daily</category>
+<category>huggingface</category>
+<category>llm</category>
+<category>ml</category>
+<category>multimodal</category>
+<category>paper</category>
+<category>papers</category>
+<category>reasoning</category>
+</item>
+<item>
+<title>CooperTrace: Cooperative Multi-Modal End-to-End Motion Prediction via V2X Communication</title>
+<link>https://tldr.takara.ai/p/2612.37560</link>
+<guid>title:coopertrace cooperative multi modal end to end motion prediction via v2x communication</guid>
+<pubDate>Tue, 22 Dec 2026 17:39:02 +0000</pubDate>
+<description>Modern autonomous driving stacks transition from modular pipelines to end-to-end learning frameworks. Equipped with diverse sensing modalities, autonomous vehicles are increasingly robust to sensor degradation and long-tail events. In the meantime, leveraging Vehicle-to-everything (V2X) communication, recent cooperative autonomy research also expands from perception to downstream tasks, demonstrating the benefits of situational awareness beyond individual sensing range. However, it is unclear how multi-modal sensing would interact with the end-to-end learning paradigm in the V2X setting. In this paper, we present CooperTrace, a cooperative, multi-modal, and end-to-end motion prediction framework to explore the feasibility and efficacy of this three-fold combination. CooperTrace fuses LiDAR and camera at every agent, attends to the features of connected agents, and trains the forecaster on explicit tracker-generated cooperative histories.</description>
+<source url="https://papers.takara.ai/api/feed">huggingface</source>
+<category>agents</category>
+<category>daily</category>
+<category>huggingface</category>
+<category>ml</category>
+<category>paper</category>
+<category>papers</category>
+<category>rl</category>
+</item>
+<item>
+<title>Value Anchored Reinforcement Learning in Many-Agent Systems</title>
+<link>https://tldr.takara.ai/p/2612.37546</link>
+<guid>title:value anchored reinforcement learning in many agent systems</guid>
+<pubDate>Tue, 22 Dec 2026 17:32:50 +0000</pubDate>
+<description>Mean-field RL and its variants have served as a foundation for scalable learning in many-agent systems. We note this approach has built-in assumptions of homogeneity (in the agents' knowledge of the joint action space) and that agents are able to observe the mean-field distribution. We propose a radically different approach--Value Anchored Master Equation-based modeling of joint actions (VAME)--that relaxes these assumptions. Instead of observing/estimating other agents' actions or the mean-fields directly, VAME agents estimate and track a latent representation of joint actions via particle filtering. To correct this estimation, VAME leverages the correlation between actions and rewards; agents observe the aggregate moments (mean and variance) of the MAS' rewards instead of joint actions, which does not require an assumption of homogeneity. We define a VAME-relevant solution concept--the moment matched Nash equilibrium (MMNE)--and prove its existence.</description>
+<source url="https://papers.takara.ai/api/feed">huggingface</source>
+<category>agents</category>
+<category>daily</category>
+<category>huggingface</category>
+<category>ml</category>
+<category>paper</category>
+<category>papers</category>
+<category>rl</category>
+</item>
+<item>
+<title>MedPreceptor: Decoupled Process Supervision for Active Clinical Inquiry in Multi-Turn Medical Consultations</title>
+<link>https://tldr.takara.ai/p/2612.36143</link>
+<guid>title:medpreceptor decoupled process supervision for active clinical inquiry in multi turn medical consultations</guid>
+<pubDate>Tue, 22 Dec 2026 02:29:01 +0000</pubDate>
+<description>Effective medical consultation requires clinicians to elicit key information across multiple turns. Both clinicians and medical large language models (LLMs) can repeat questions, overlook relevant evidence, or reach a diagnosis prematurely. Existing approaches often fine-tune the Doctor LLM itself, making supervision difficult to reuse across models. We introduce MedPreceptor, an external supervisor that monitors the consultation and intervenes selectively without modifying the Doctor LLM. A two-stage annotation pipeline grounds each intervention decision in the dialogue available at that point to prevent leakage from future turns. We train the supervisor on trajectories generated by three Doctor LLMs and on real doctor-patient dialogues.</description>
 <source url="https://papers.takara.ai/api/feed">huggingface</source>
 <category>daily</category>
 <category>huggingface</category>
@@ -470,18 +347,137 @@
 <category>ml</category>
 <category>paper</category>
 <category>papers</category>
+<category>rl</category>
 <category>vision</category>
 </item>
 <item>
-<title>Testing the Test Oracles of Enterprise Agents: An Execution-Grounded Audit of EnterpriseOps-Gym</title>
-<link>https://tldr.takara.ai/p/2612.35219</link>
-<guid>title:testing the test oracles of enterprise agents an execution grounded audit of enterpriseops gym</guid>
-<pubDate>Mon, 21 Dec 2026 16:59:39 +0000</pubDate>
-<description>Do the SQL checks in EnterpriseOps-Gym capture what enterprise users ask agents to do, and how do errors in those checks affect reported scores? We investigate all 649 public tasks through mechanical screening, human execution and review of recorded traces. We find contradictory assertions, checks that accept duplicate records and expected values that the available tools cannot produce. For each of 475 retained tasks, a worker reached a passing state on the unmodified task. Each worker could inspect assertion names and pass/fail feedback and make up to four submissions per task. A pass establishes that the checks are satisfiable under this protocol.</description>
+<title>MobiCLI: Benchmarking CLI and Hybrid GUI-CLI Interaction for Mobile Agents</title>
+<link>https://tldr.takara.ai/p/2612.37049</link>
+<guid>title:mobicli benchmarking cli and hybrid gui cli interaction for mobile agents</guid>
+<pubDate>Tue, 22 Dec 2026 13:37:45 +0000</pubDate>
+<description>Mobile agents have largely been developed and evaluated through GUI-only interaction, overlooking command-line interfaces (CLIs) that can improve execution efficiency and support operations beyond GUI actions. To bridge this gap, we introduce MobiCLI, a benchmark for evaluating CLI and hybrid GUI--CLI interaction on mobile devices. We identify five representative mobile scenarios where CLI capabilities are particularly useful: Batch Operations, File Management, Computational Tasks, Data Processing, and System Operations, and construct 122 tasks across 18 applications. We evaluate strong general-purpose models and representative phone-use agents on MobiCLI, with the best model achieving only 55. 7% success. Our experiments reveal three key findings.</description>
 <source url="https://papers.takara.ai/api/feed">huggingface</source>
 <category>agents</category>
 <category>daily</category>
 <category>huggingface</category>
+<category>ml</category>
+<category>paper</category>
+<category>papers</category>
+<category>rl</category>
+</item>
+<item>
+<title>Bias-Optimal Neural Universal Search With Large Language Models</title>
+<link>https://tldr.takara.ai/p/2612.37003</link>
+<guid>title:bias optimal neural universal search with large language models</guid>
+<pubDate>Tue, 22 Dec 2026 13:15:58 +0000</pubDate>
+<description>Universal Search (US) is an asymptotically optimal search technique for all computational problems with quickly verifiable solutions [20]. Given some problem, the US-based Bias-Optimal Search [32] and the Optimal Ordered Problem Solver (OOPS) [33] start from a probability distribution over self-delimiting, possibly nonhalting programs that compute solution candidates. The runtime allocated to each program test is essentially the program's probability times the total search time so far. Previous implementations since 1994 were initialized with maximum entropy distributions over elementary instructions of assembler-like or FORTH-like programs. Here we replace such low-bias, uninformative distributions by a tremendous bias towards typical human-written programs, through our Bias-Optimal Neural Universal Search (BONUS) for Foundation Models / Large Language Models (LLMs) that have learned to write code. The LLM's incrementally growing programs steer its chain-of-thought (COT) [36] process in a series of deeper and deeper depth-first search phases.</description>
+<source url="https://papers.takara.ai/api/feed">huggingface</source>
+<category>agents</category>
+<category>daily</category>
+<category>huggingface</category>
+<category>llm</category>
+<category>ml</category>
+<category>paper</category>
+<category>papers</category>
+</item>
+<item>
+<title>Certified Evidence Reuse for 3D Scene Memory Under SLAM Pose Revisions</title>
+<link>https://tldr.takara.ai/p/2612.36775</link>
+<guid>title:certified evidence reuse for 3d scene memory under slam pose revisions</guid>
+<pubDate>Tue, 22 Dec 2026 10:56:43 +0000</pubDate>
+<description>SLAM pose revisions can change what a saved depth observation says about a surface's presence. Because clipped log-odds accumulation is non-invertible, correcting an earlier update cannot generally be reduced to subtracting it from the final score. Full replay restores consistency but repeats comparisons whose contributions may remain unchanged. Frame-wide motion thresholds skip work, yet the same revision can leave evidence unchanged on a smooth surface and alter it at a depth boundary. We introduce Certified Evidence Reuse, which certifies unchanged region-keyframe contributions and recomputes the remainder before replaying the clipped histories. For fixed surface geometry, eight-corner projective bounds and lazily populated multiradius depth summaries test local invariance.</description>
+<source url="https://papers.takara.ai/api/feed">huggingface</source>
+<category>daily</category>
+<category>huggingface</category>
+<category>ml</category>
+<category>paper</category>
+<category>papers</category>
+<category>rl</category>
+<category>vision</category>
+</item>
+<item>
+<title>Counterfactual Sparse Matching for Shift-Robust Retrieval in Camera Networks</title>
+<link>https://tldr.takara.ai/p/2612.36485</link>
+<guid>title:counterfactual sparse matching for shift robust retrieval in camera networks</guid>
+<pubDate>Tue, 22 Dec 2026 07:49:50 +0000</pubDate>
+<description>Visual sensing in the Internet of Things runs through retrieval: a frozen vision-language embedding recalls candidate camera frames for a text query or an automatic alert, and a reranker orders them. The reranker confuses images that share a scene and differ in one relation, and mistakes a change of illumination, camera, or sensor for a change of event, because a dense similarity sums evidence over every embedding coordinate and the environment occupies more of them than the event. We propose CoMPASS, a reranker trained with paired interventions: environment twins, from synchronized cameras and validated image edits, hold the event fixed and change the environment; event twins do the reverse. Two twin objectives supply the robustness to environment shift, prototype-routed sparse supports make the scorer cacheable and enlarge that robustness, and an interventional margin with deferral turns the score into an alert decision solved as a constrained programme. Across traffic and multiview camera networks with held-out colour and thermal cameras, other sites, real adverse weather, and million-frame galleries, CoMPASS gains most where the environment shifts: at thresholds fixed on validation it lowers the false-alert rate on shifted cameras from 22. 3% to 13.</description>
+<source url="https://papers.takara.ai/api/feed">huggingface</source>
+<category>daily</category>
+<category>huggingface</category>
+<category>ml</category>
+<category>paper</category>
+<category>papers</category>
+<category>serving</category>
+<category>vision</category>
+</item>
+<item>
+<title>Make Room for the Text: Self-Evolving Agentic Text-Scene Co-Design for Informative Video Generation</title>
+<link>https://tldr.takara.ai/p/2612.36434</link>
+<guid>title:make room for the text self evolving agentic text scene co design for informative video generation</guid>
+<pubDate>Tue, 22 Dec 2026 07:15:58 +0000</pubDate>
+<description>Informative videos, such as tutorials, advertisements, and public-service videos, combine visual content and on-screen text to deliver specific messages. Generating such videos requires exact text to appear at the requested times and locations without obscuring the main subject. However, current methods often produce incorrect or poorly placed text and fail to coordinate it with the generated scene. To systematically study this problem, we introduce IVBench, a benchmark across five domains that jointly evaluates on-screen text, scene content and layout, and text-scene coordination. To improve text-scene coordination, we propose ACT, an agentic framework for text-scene co-design that plans text and scene together but renders them separately. ACT uses a shared layout contract to reserve space for text and guide subject placement before scene generation.</description>
+<source url="https://papers.takara.ai/api/feed">huggingface</source>
+<category>agents</category>
+<category>daily</category>
+<category>huggingface</category>
+<category>ml</category>
+<category>paper</category>
+<category>papers</category>
+<category>rl</category>
+</item>
+<item>
+<title>Learning Conditional and Joint Transmitter Placement from City Maps</title>
+<link>https://tldr.takara.ai/p/2612.37681</link>
+<guid>title:learning conditional and joint transmitter placement from city maps</guid>
+<pubDate>Tue, 22 Dec 2026 18:38:49 +0000</pubDate>
+<description>Transmitter placement is usually solved by search, from classical optimization to reinforcement learning, which evaluates a propagation model for many candidate deployments of every new map. We instead train networks to place interacting transmitters directly from the city map, so that a new map needs no search beyond ranking a shortlist of candidates. We study adding a transmitter next to an existing one whose radio map is known (conditional placement) and placing two transmitters jointly. For 60,000 urban maps, exhaustive search with a learned propagation model provides optimal reference deployments under coverage, signal-to-interference-plus-noise ratio (SINR) and capacity objectives. In conditional placement, predicting each site's objective value reaches 98. 6% of the optimum.</description>
+<source url="https://papers.takara.ai/api/feed">huggingface</source>
+<category>daily</category>
+<category>huggingface</category>
+<category>ml</category>
+<category>paper</category>
+<category>papers</category>
+<category>rl</category>
+</item>
+<item>
+<title>VE-Coder: Harnessing Coding Agents for Video Editing</title>
+<link>https://tldr.takara.ai/p/2612.36125</link>
+<guid>title:ve coder harnessing coding agents for video editing</guid>
+<pubDate>Tue, 22 Dec 2026 02:03:07 +0000</pubDate>
+<description>Instruction-driven video editing requires models to make requested changes while preserving relevant source content and temporal consistency. We introduce VE-Coder, a video-editing harness that places a general-purpose coding agent at the center of an adaptive workflow combining video-generation models with task-specific programs. VE-Coder integrates three capabilities: grounded edit execution, which uses source-video observations to guide generation and code; persistent editing state, which tracks asset histories, generation jobs, and searchable task context; and complementary output assessment, which combines visual inspection with checks of delivery requirements and content preservation, including segments shifted along the timeline. The agent can interleave these capabilities to select and revise editing strategies without following a fixed tool sequence. Experiments on CoVEBench and IVEBench, using two Seedance backends and two coding agents, show that VE-Coder improves average editing scores over direct model invocation. With Codex, it raises the average scores by 11~16 points across the two benchmarks and backends.</description>
+<source url="https://papers.takara.ai/api/feed">huggingface</source>
+<category>agents</category>
+<category>daily</category>
+<category>huggingface</category>
+<category>ml</category>
+<category>paper</category>
+<category>papers</category>
+<category>rl</category>
+</item>
+<item>
+<title>How Communication Shapes Convergence and Generalization in Decentralized Training: A Feature Learning Perspective</title>
+<link>https://tldr.takara.ai/p/2612.37375</link>
+<guid>title:how communication shapes convergence and generalization in decentralized training a feature learning perspective</guid>
+<pubDate>Tue, 22 Dec 2026 16:12:07 +0000</pubDate>
+<description>As data, model, and client populations continue to grow, decentralized learning has emerged as an important paradigm for training without a central server. Despite its practical relevance, existing theory has largely focused on optimization and consensus, with generalization typically studied through algorithmic stability. It remains unclear how decentralized communication shapes feature learning in neural networks and, in turn, affects the generalization of individual client models. To fill this gap, we analyze decentralized gradient descent for two-layer convolutional neural networks from a feature learning perspective. The derived dynamics of signal and noise coefficients characterize how communication propagates predictive signals and sample-specific noise across clients. The corresponding topology-aware quantities yield early generalization bounds and reveal client-placement effects that graph spectra and feature similarity alone cannot capture.</description>
+<source url="https://papers.takara.ai/api/feed">huggingface</source>
+<category>daily</category>
+<category>huggingface</category>
+<category>ml</category>
+<category>paper</category>
+<category>papers</category>
+<category>rl</category>
+</item>
+<item>
+<title>FuturePS: Source-Level Causal Patch Sampler for Efficient Active Video Perception</title>
+<link>https://tldr.takara.ai/p/2612.36953</link>
+<guid>title:futureps source level causal patch sampler for efficient active video perception</guid>
+<pubDate>Tue, 22 Dec 2026 12:51:19 +0000</pubDate>
+<description>Streaming video perception is increasingly important for smart consumer devices, including wearable assistants and networked cameras. However, conventional video pipelines densely capture and process redundant visual information, incurring substantial sensing, computational, and transmission overhead. To address this limitation, we introduce FuturePS, a lightweight causal patch sampler that couples sparse video acquisition with downstream visual understanding. At each decision timestep, FuturePS obtains a sparse preview of the incoming video and combines observed changes with historical visual feature memory to identify informative patches for subsequent acquisition. This enables fine-grained, task-driven sampling under strict acquisition causality. Remarkably, experimental results demonstrate the effectiveness and generalization of FuturePS.</description>
+<source url="https://papers.takara.ai/api/feed">huggingface</source>
+<category>daily</category>
+<category>huggingface</category>
+<category>llm</category>
 <category>ml</category>
 <category>paper</category>
 <category>papers</category>
